@@ -42,6 +42,23 @@ h1{margin:0 0 .55rem;font-size:1.2rem}
 .cmp-d.is-up{color:#6fdc8c}
 .cmp-d.is-down{color:#ff7a70}
 .cmp-empty{color:var(--muted)}
+.sc-filter{display:inline-flex;gap:.3rem;margin-left:.4rem}
+.sc-filter .tab{padding:.3rem .65rem;font-size:.8rem}
+.sc-out{display:flex;flex-direction:column;gap:1rem}
+.sc-level{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem}
+.sc-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.35rem .9rem;padding:.4rem 0;border-bottom:1px solid #232833}
+.sc-row:last-child{border-bottom:0}
+.sc-head{display:flex;align-items:center;gap:.45rem;min-width:0;flex:1 1 18rem}
+.sc-tier{font-weight:700;color:#7eb8ff;font-size:.82rem;min-width:3.6rem}
+.sc-title{font-size:.86rem;word-break:break-word}
+.sc-changes{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:center}
+.sc-chg{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-variant-numeric:tabular-nums}
+.sc-kind{color:var(--muted);font-size:.72rem}
+.sc-lamp{display:inline-block;padding:.08rem .4rem;background:#2a3140;border-radius:4px;border-left:6px solid #555;font-size:.76rem;white-space:nowrap}
+.sc-arrow{color:var(--muted)}
+.sc-score{color:#c8daf0;white-space:nowrap}
+.sc-score.is-new{color:var(--text);font-weight:700}
+.sc-chg.is-down .sc-lamp:last-child{outline:1px solid #ff7a70}
 .tab-gap{flex-basis:100%;height:0;width:100%;margin:0}
 .tier-block.flat{grid-template-columns:1fr}
 .snap-select{height:2.5rem;background:#2a3140;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:0 .5rem;font:inherit;font-size:.85rem;cursor:pointer;max-width:13rem}
@@ -118,6 +135,9 @@ h1{font-size:.95rem;margin:0 0 .4rem;line-height:2rem;max-width:calc(100% - 10.5
 .tabs{gap:.3rem}
 .tab{padding:.3rem .5rem;font-size:.78rem;border-radius:5px}
 .tab-compare{margin-left:0}
+.sc-filter{margin-left:0}
+.sc-tier{min-width:2.8rem}
+.sc-level{padding:.6rem .7rem}
 .dan-badge{font-size:.66rem;padding:0 .1rem}
 .search-wrap{margin:.1rem 0 .25rem;max-width:none}
 .search-input{padding:.38rem .6rem;font-size:.82rem}
@@ -147,7 +167,7 @@ h1{font-size:.95rem;margin:0 0 .4rem;line-height:2rem;max-width:calc(100% - 10.5
 <header>
 <h1>IIDX Info</h1>
 <div class="header-toolbar">
-<nav class="tabs" role="tablist"><button type="button" class="tab active" data-board="dp10">DP10</button><button type="button" class="tab" data-board="dp11">DP11</button><button type="button" class="tab" data-board="dp12">DP12</button><button type="button" class="tab" data-board="stats">통계</button><span class="dan-badge" title="최고 합격 단위"><span class="dan-line"><b>DP</b> : -</span><span class="dan-line"><b>SP</b> : -</span></span><span class="tab-gap" aria-hidden="true"></span><button type="button" class="tab" data-board="sp10">SP10</button><button type="button" class="tab" data-board="sp11">SP11</button><button type="button" class="tab" data-board="sp12">SP12</button><button type="button" class="tab" data-board="sp-stats">통계</button><button type="button" class="tab tab-compare" data-board="compare">비교</button></nav>
+<nav class="tabs" role="tablist"><button type="button" class="tab active" data-board="dp10">DP10</button><button type="button" class="tab" data-board="dp11">DP11</button><button type="button" class="tab" data-board="dp12">DP12</button><button type="button" class="tab" data-board="stats">통계</button><span class="dan-badge" title="최고 합격 단위"><span class="dan-line"><b>DP</b> : -</span><span class="dan-line"><b>SP</b> : -</span></span><span class="tab-gap" aria-hidden="true"></span><button type="button" class="tab" data-board="sp10">SP10</button><button type="button" class="tab" data-board="sp11">SP11</button><button type="button" class="tab" data-board="sp12">SP12</button><button type="button" class="tab" data-board="sp-stats">통계</button><button type="button" class="tab tab-compare" data-board="stats-compare">통계 비교</button><button type="button" class="tab" data-board="compare">비교</button></nav>
 <div class="header-actions"><select id="snapshot-select" class="snap-select" title="기록 선택" data-current="20260811_000207"><option value="20260811_000207">20260811_000207</option></select><button type="button" id="btn-capture" class="capture-btn" title="Save board as PNG" aria-label="Save board as PNG"><svg class="capture-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 4l1.2-2h3.6L15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4zm3 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-2.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></button></div>
 </div>
 <div class="search-wrap">
@@ -29628,7 +29648,7 @@ lamp: NO PLAY
 grade: NO PLAY
 score: 0(0/0)
 json: お米の美味しい炊き方、そしてお米を食べることによるその効果。
-max: 3814"><span class="version">TRI</span><span class="name">お米の美味しい炊き方、 そしてお米を食べることによるその効果。 [L]</span><span class="lamp"><span class="lamp-label">NO PLAY</span></span></div></div></section></div><div id="board-sp-stats" class="board-panel" role="tabpanel"><p class="sub board-stats">SP 클리어 램프(원) · 스코어 기록 곡 등급(막대)</p><section class="stats-row"><h2 class="stats-level">SP10 <span class="chart-sub">전체 1006곡</span></h2><div class="stats-charts"><div class="chart-card"><h3 class="chart-title">클리어 램프 비율</h3><div class="chart-body pie-body"><svg class="pie-svg" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><circle cx="100.0" cy="100.0" r="96.0" fill="#555a66"/></svg><ul class="chart-legend"><li><span class="swatch" style="background:#01c6ff"></span><span class="leg-label">Full Combo</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#ffe375"></span><span class="leg-label">EX Hard</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#e8eaed"></span><span class="leg-label">Hard</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#5eeaff"></span><span class="leg-label">Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#bdff7c"></span><span class="leg-label">E-Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#ab86ff"></span><span class="leg-label">A-Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#8b3a3a"></span><span class="leg-label">Failed</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#555a66"></span><span class="leg-label">No Play</span><span class="leg-val">1006 <em>(100.0%)</em></span></li></ul></div></div><div class="chart-card"><h3 class="chart-title">스코어 기록 곡 비율 <span class="chart-sub">n=0</span></h3><div class="chart-body bar-body"><div class="bar-row"><span class="bar-label">AAA</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(255,47,39)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">AA</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(230,122,51)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">A</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(75,153,173)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">A이하</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(73,167,85)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div></div></div></div></section><section class="stats-row"><h2 class="stats-level">SP11 <span class="chart-sub">전체 691곡</span></h2><div class="stats-charts"><div class="chart-card"><h3 class="chart-title">클리어 램프 비율</h3><div class="chart-body pie-body"><svg class="pie-svg" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><circle cx="100.0" cy="100.0" r="96.0" fill="#555a66"/></svg><ul class="chart-legend"><li><span class="swatch" style="background:#01c6ff"></span><span class="leg-label">Full Combo</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#ffe375"></span><span class="leg-label">EX Hard</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#e8eaed"></span><span class="leg-label">Hard</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#5eeaff"></span><span class="leg-label">Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#bdff7c"></span><span class="leg-label">E-Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#ab86ff"></span><span class="leg-label">A-Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#8b3a3a"></span><span class="leg-label">Failed</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#555a66"></span><span class="leg-label">No Play</span><span class="leg-val">691 <em>(100.0%)</em></span></li></ul></div></div><div class="chart-card"><h3 class="chart-title">스코어 기록 곡 비율 <span class="chart-sub">n=0</span></h3><div class="chart-body bar-body"><div class="bar-row"><span class="bar-label">AAA</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(255,47,39)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">AA</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(230,122,51)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">A</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(75,153,173)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">A이하</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(73,167,85)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div></div></div></div></section><section class="stats-row"><h2 class="stats-level">SP12 <span class="chart-sub">전체 675곡</span></h2><div class="stats-charts"><div class="chart-card"><h3 class="chart-title">클리어 램프 비율</h3><div class="chart-body pie-body"><svg class="pie-svg" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><circle cx="100.0" cy="100.0" r="96.0" fill="#555a66"/></svg><ul class="chart-legend"><li><span class="swatch" style="background:#01c6ff"></span><span class="leg-label">Full Combo</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#ffe375"></span><span class="leg-label">EX Hard</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#e8eaed"></span><span class="leg-label">Hard</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#5eeaff"></span><span class="leg-label">Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#bdff7c"></span><span class="leg-label">E-Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#ab86ff"></span><span class="leg-label">A-Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#8b3a3a"></span><span class="leg-label">Failed</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#555a66"></span><span class="leg-label">No Play</span><span class="leg-val">675 <em>(100.0%)</em></span></li></ul></div></div><div class="chart-card"><h3 class="chart-title">스코어 기록 곡 비율 <span class="chart-sub">n=0</span></h3><div class="chart-body bar-body"><div class="bar-row"><span class="bar-label">AAA</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(255,47,39)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">AA</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(230,122,51)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">A</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(75,153,173)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">A이하</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(73,167,85)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div></div></div></div></section></div><div id="board-compare" class="board-panel" role="tabpanel"><p class="sub board-stats">두 시점의 통계 비교 &mdash; A를 고르면 B는 A 이후 기록 중에서 고릅니다.</p><div class="cmp-pick"><label>A <select id="cmp-a" class="snap-select" disabled><option>불러오는 중...</option></select></label><span class="cmp-arrow">→</span><label>B <select id="cmp-b" class="snap-select" disabled><option>-</option></select></label></div><p id="cmp-dan" class="cmp-dan"></p><div id="cmp-out" class="cmp-grid"></div><script>window.COMPARE_KEYS={"lamps": [["FULL COMBO", "Full Combo", "#01c6ff"], ["EX HARD CLEAR", "EX Hard", "#ffe375"], ["HARD CLEAR", "Hard", "#e8eaed"], ["CLEAR", "Clear", "#5eeaff"], ["EASY CLEAR", "E-Clear", "#bdff7c"], ["ASSIST CLEAR", "A-Clear", "#ab86ff"], ["FAILED", "Failed", "#8b3a3a"], ["NO PLAY", "No Play", "#555a66"]], "grades": [["AAA", "AAA", "rgb(255,47,39)"], ["AA", "AA", "rgb(230,122,51)"], ["A", "A", "rgb(75,153,173)"], ["A이하", "A이하", "rgb(73,167,85)"]], "levels": [["dp10", "DP10"], ["dp11", "DP11"], ["dp12", "DP12"], ["sp10", "SP10"], ["sp11", "SP11"], ["sp12", "SP12"]]};
+max: 3814"><span class="version">TRI</span><span class="name">お米の美味しい炊き方、 そしてお米を食べることによるその効果。 [L]</span><span class="lamp"><span class="lamp-label">NO PLAY</span></span></div></div></section></div><div id="board-sp-stats" class="board-panel" role="tabpanel"><p class="sub board-stats">SP 클리어 램프(원) · 스코어 기록 곡 등급(막대)</p><section class="stats-row"><h2 class="stats-level">SP10 <span class="chart-sub">전체 1006곡</span></h2><div class="stats-charts"><div class="chart-card"><h3 class="chart-title">클리어 램프 비율</h3><div class="chart-body pie-body"><svg class="pie-svg" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><circle cx="100.0" cy="100.0" r="96.0" fill="#555a66"/></svg><ul class="chart-legend"><li><span class="swatch" style="background:#01c6ff"></span><span class="leg-label">Full Combo</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#ffe375"></span><span class="leg-label">EX Hard</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#e8eaed"></span><span class="leg-label">Hard</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#5eeaff"></span><span class="leg-label">Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#bdff7c"></span><span class="leg-label">E-Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#ab86ff"></span><span class="leg-label">A-Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#8b3a3a"></span><span class="leg-label">Failed</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#555a66"></span><span class="leg-label">No Play</span><span class="leg-val">1006 <em>(100.0%)</em></span></li></ul></div></div><div class="chart-card"><h3 class="chart-title">스코어 기록 곡 비율 <span class="chart-sub">n=0</span></h3><div class="chart-body bar-body"><div class="bar-row"><span class="bar-label">AAA</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(255,47,39)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">AA</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(230,122,51)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">A</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(75,153,173)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">A이하</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(73,167,85)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div></div></div></div></section><section class="stats-row"><h2 class="stats-level">SP11 <span class="chart-sub">전체 691곡</span></h2><div class="stats-charts"><div class="chart-card"><h3 class="chart-title">클리어 램프 비율</h3><div class="chart-body pie-body"><svg class="pie-svg" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><circle cx="100.0" cy="100.0" r="96.0" fill="#555a66"/></svg><ul class="chart-legend"><li><span class="swatch" style="background:#01c6ff"></span><span class="leg-label">Full Combo</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#ffe375"></span><span class="leg-label">EX Hard</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#e8eaed"></span><span class="leg-label">Hard</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#5eeaff"></span><span class="leg-label">Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#bdff7c"></span><span class="leg-label">E-Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#ab86ff"></span><span class="leg-label">A-Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#8b3a3a"></span><span class="leg-label">Failed</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#555a66"></span><span class="leg-label">No Play</span><span class="leg-val">691 <em>(100.0%)</em></span></li></ul></div></div><div class="chart-card"><h3 class="chart-title">스코어 기록 곡 비율 <span class="chart-sub">n=0</span></h3><div class="chart-body bar-body"><div class="bar-row"><span class="bar-label">AAA</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(255,47,39)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">AA</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(230,122,51)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">A</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(75,153,173)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">A이하</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(73,167,85)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div></div></div></div></section><section class="stats-row"><h2 class="stats-level">SP12 <span class="chart-sub">전체 675곡</span></h2><div class="stats-charts"><div class="chart-card"><h3 class="chart-title">클리어 램프 비율</h3><div class="chart-body pie-body"><svg class="pie-svg" viewBox="0 0 200 200" width="200" height="200" aria-hidden="true"><circle cx="100.0" cy="100.0" r="96.0" fill="#555a66"/></svg><ul class="chart-legend"><li><span class="swatch" style="background:#01c6ff"></span><span class="leg-label">Full Combo</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#ffe375"></span><span class="leg-label">EX Hard</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#e8eaed"></span><span class="leg-label">Hard</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#5eeaff"></span><span class="leg-label">Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#bdff7c"></span><span class="leg-label">E-Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#ab86ff"></span><span class="leg-label">A-Clear</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#8b3a3a"></span><span class="leg-label">Failed</span><span class="leg-val">0 <em>(0.0%)</em></span></li><li><span class="swatch" style="background:#555a66"></span><span class="leg-label">No Play</span><span class="leg-val">675 <em>(100.0%)</em></span></li></ul></div></div><div class="chart-card"><h3 class="chart-title">스코어 기록 곡 비율 <span class="chart-sub">n=0</span></h3><div class="chart-body bar-body"><div class="bar-row"><span class="bar-label">AAA</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(255,47,39)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">AA</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(230,122,51)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">A</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(75,153,173)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div><div class="bar-row"><span class="bar-label">A이하</span><div class="bar-track"><div class="bar-fill" style="width:0.00%;background:rgb(73,167,85)"></div></div><span class="bar-val">0 <em>(0.0%)</em></span></div></div></div></div></section></div><div id="board-stats-compare" class="board-panel" role="tabpanel"><p class="sub board-stats">두 시점의 통계 비교 &mdash; A를 고르면 B는 A 이후 기록 중에서 고릅니다.</p><div class="cmp-pick"><label>A <select id="cmp-a" class="snap-select" disabled><option>불러오는 중...</option></select></label><span class="cmp-arrow">→</span><label>B <select id="cmp-b" class="snap-select" disabled><option>-</option></select></label></div><p id="cmp-dan" class="cmp-dan"></p><div id="cmp-out" class="cmp-grid"></div><script>window.COMPARE_KEYS={"lamps": [["FULL COMBO", "Full Combo", "#01c6ff"], ["EX HARD CLEAR", "EX Hard", "#ffe375"], ["HARD CLEAR", "Hard", "#e8eaed"], ["CLEAR", "Clear", "#5eeaff"], ["EASY CLEAR", "E-Clear", "#bdff7c"], ["ASSIST CLEAR", "A-Clear", "#ab86ff"], ["FAILED", "Failed", "#8b3a3a"], ["NO PLAY", "No Play", "#555a66"]], "grades": [["AAA", "AAA", "rgb(255,47,39)"], ["AA", "AA", "rgb(230,122,51)"], ["A", "A", "rgb(75,153,173)"], ["A이하", "A이하", "rgb(73,167,85)"]], "levels": [["dp10", "DP10"], ["dp11", "DP11"], ["dp12", "DP12"], ["sp10", "SP10"], ["sp11", "SP11"], ["sp12", "SP12"]]};
 (function(){
   function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
   function pct(n, t){ return t ? 100*n/t : 0; }
@@ -29730,6 +29750,138 @@ max: 3814"><span class="version">TRI</span><span class="name">お米の美味し
     refreshB();
   };
 })();
+</script></div><div id="board-compare" class="board-panel" role="tabpanel"><p class="sub board-stats">곡별 변경 &mdash; A(이전) → B(이후) 사이에 클리어 램프나 스코어가 바뀐 곡</p><div class="cmp-pick"><label>A <select id="sc-a" class="snap-select" disabled><option>불러오는 중...</option></select></label><span class="cmp-arrow">→</span><label>B <select id="sc-b" class="snap-select" disabled><option>-</option></select></label><span class="sc-filter"><button type="button" class="tab active" data-f="all">전체</button><button type="button" class="tab" data-f="clear">클리어</button><button type="button" class="tab" data-f="score">스코어</button></span></div><p id="sc-sum" class="cmp-dan"></p><div id="sc-out" class="sc-out"></div><script>
+(function(){
+  var ORDER = ["NO PLAY","FAILED","ASSIST CLEAR","EASY CLEAR","CLEAR","HARD CLEAR","EX HARD CLEAR","FULL COMBO"];
+  var SHORT = {"NO PLAY":"No Play","FAILED":"Failed","ASSIST CLEAR":"A-Clear","EASY CLEAR":"E-Clear","CLEAR":"Clear","HARD CLEAR":"Hard","EX HARD CLEAR":"EX Hard","FULL COMBO":"Full Combo"};
+  var K = window.COMPARE_KEYS, COLOR = {};
+  K.lamps.forEach(function(k){ COLOR[k[0]] = k[2]; });
+  var root = /\/history\/[^\/]*$/.test(location.pathname) ? "../" : "";
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+  function load(id, cb){
+    window.__SONGS = window.__SONGS || {};
+    if (window.__SONGS[id]) { cb(window.__SONGS[id]); return; }
+    var s = document.createElement("script");
+    s.src = root + "history/songs/" + id + ".js";
+    s.onload = function(){ cb(window.__SONGS[id] || null); };
+    s.onerror = function(){ cb(null); };
+    document.head.appendChild(s);
+  }
+  function lampChip(code){
+    var name = ORDER[code] || "NO PLAY";
+    var c = el("span", "sc-lamp", SHORT[name]);
+    c.style.borderLeftColor = COLOR[name] || "#555";
+    return c;
+  }
+  function index(rows){
+    var m = {};
+    (rows||[]).forEach(function(r, i){ m[r[0]+"|"+r[1]+"|"+r[2]] = {r:r, i:i}; });
+    return m;
+  }
+  window.initSongCompare = function(list){
+    var selA = document.getElementById("sc-a"), selB = document.getElementById("sc-b");
+    var out = document.getElementById("sc-out"), sum = document.getElementById("sc-sum");
+    if (!selA || !out) return;
+    var snaps = (list||[]).slice().reverse();  // oldest -> newest
+    var filter = "all";
+    if (snaps.length < 2){
+      selA.disabled = selB.disabled = true;
+      out.innerHTML = ""; out.appendChild(el("p","cmp-empty","비교하려면 갱신 기록이 2개 이상 필요합니다."));
+      return;
+    }
+    function byId(id){ for (var i=0;i<snaps.length;i++) if (snaps[i].id===id) return i; return -1; }
+    function fillSel(sel, items, value){
+      sel.innerHTML = "";
+      items.forEach(function(s){ var o=el("option","",s.label); o.value=s.id; sel.appendChild(o); });
+      sel.value = value;
+    }
+    var token = 0;
+    function render(){
+      var idA = selA.value, idB = selB.value, my = ++token;
+      out.innerHTML = ""; out.appendChild(el("p","cmp-empty","불러오는 중..."));
+      load(idA, function(a){ load(idB, function(b){
+        if (my !== token) return;
+        out.innerHTML = "";
+        if (!a || !b){ out.appendChild(el("p","cmp-empty","이 기록의 곡 데이터가 없습니다. 보드를 다시 생성하면 만들어집니다.")); sum.textContent=""; return; }
+        var A = index(a), B = index(b), keys = {}, changes = [];
+        Object.keys(A).forEach(function(k){ keys[k]=1; });
+        Object.keys(B).forEach(function(k){ keys[k]=1; });
+        Object.keys(keys).forEach(function(k){
+          var ea = A[k], eb = B[k], ra = ea ? ea.r : null, rb = eb ? eb.r : null, base = rb || ra;
+          var la = ra ? ra[5] : 0, lb = rb ? rb[5] : 0, pa = ra ? ra[6] : 0, pb = rb ? rb[6] : 0;
+          if (la === lb && pa === pb) return;
+          changes.push({key:k, row:base, la:la, lb:lb, pa:pa, pb:pb, ka:(ra?ra[7]:""), kb:(rb?rb[7]:""),
+                        order: eb ? eb.i : 100000 + ea.i, lamp: la !== lb, score: pa !== pb});
+        });
+        var nl = changes.filter(function(c){ return c.lamp; }).length;
+        var ns = changes.filter(function(c){ return c.score; }).length;
+        sum.textContent = "변경 " + changes.length + "곡  ·  클리어 " + nl + "  ·  스코어 " + ns;
+        var shown = 0;
+        K.levels.forEach(function(lv){
+          var rows = changes.filter(function(c){
+            return c.row[0] === lv[0] && (filter === "all" || (filter === "clear" ? c.lamp : c.score));
+          }).sort(function(x, y){ return x.order - y.order; });
+          if (!rows.length) return;
+          shown += rows.length;
+          var sec = el("section", "sc-level");
+          var h = el("h3", "stats-level", lv[1] + " ");
+          h.appendChild(el("span","chart-sub",
+            "클리어 " + rows.filter(function(c){return c.lamp;}).length + " · 스코어 " + rows.filter(function(c){return c.score;}).length));
+          sec.appendChild(h);
+          rows.forEach(function(c){
+            var r = c.row, row = el("div", "sc-row");
+            var head = el("div", "sc-head");
+            head.appendChild(el("span", "sc-tier", r[4] || "-"));
+            if (r[3]) head.appendChild(el("span", "version", r[3]));
+            head.appendChild(el("span", "sc-title", r[1] + (r[2] === "H" || r[2] === "L" ? " [" + r[2] + "]" : "")));
+            row.appendChild(head);
+            var ch = el("div", "sc-changes");
+            if (c.lamp && filter !== "score"){
+              var g = el("span", "sc-chg");
+              g.appendChild(el("span", "sc-kind", "클리어"));
+              g.appendChild(lampChip(c.la)); g.appendChild(el("span", "sc-arrow", "→")); g.appendChild(lampChip(c.lb));
+              if (c.lb < c.la) g.classList.add("is-down");
+              ch.appendChild(g);
+            }
+            if (c.score && filter !== "clear"){
+              var d = c.pb - c.pa;
+              var s = el("span", "sc-chg");
+              s.appendChild(el("span", "sc-kind", "스코어"));
+              s.appendChild(el("span", "sc-score", (c.pa || "-") + (c.ka ? " " + c.ka : "")));
+              s.appendChild(el("span", "sc-arrow", "→"));
+              s.appendChild(el("span", "sc-score is-new", c.pb + (c.kb ? " " + c.kb : "")));
+              s.appendChild(el("span", "cmp-d " + (d > 0 ? "is-up" : "is-down"), c.pa ? (d > 0 ? "+" : "") + d : "NEW"));
+              ch.appendChild(s);
+            }
+            row.appendChild(ch);
+            sec.appendChild(row);
+          });
+          out.appendChild(sec);
+        });
+        if (!shown) out.appendChild(el("p", "cmp-empty", "두 시점 사이에 바뀐 곡이 없습니다."));
+      }); });
+    }
+    function refreshB(){
+      var ia = byId(selA.value);
+      var cands = snaps.slice(ia + 1);
+      var keep = byId(selB.value) > ia ? selB.value : cands[cands.length-1].id;
+      fillSel(selB, cands.slice().reverse(), keep);
+      render();
+    }
+    document.querySelectorAll(".sc-filter button").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        filter = btn.getAttribute("data-f");
+        document.querySelectorAll(".sc-filter button").forEach(function(b){ b.classList.toggle("active", b === btn); });
+        render();
+      });
+    });
+    selA.disabled = selB.disabled = false;
+    fillSel(selA, snaps.slice(0, -1).reverse(), snaps[snaps.length-2].id);
+    selA.onchange = refreshB;
+    selB.onchange = render;
+    refreshB();
+  };
+})();
 </script></div>
 <script>
 (function(){
@@ -29785,6 +29937,7 @@ max: 3814"><span class="version">TRI</span><span class="name">お米の美味し
     s.onload = function(){
       fill(window.BOARD_SNAPSHOTS);
       if (window.initCompare) window.initCompare(window.BOARD_SNAPSHOTS);
+      if (window.initSongCompare) window.initSongCompare(window.BOARD_SNAPSHOTS);
     };
     document.head.appendChild(s);
   })();

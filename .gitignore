@@ -8,3 +8,5 @@
 !/history/
 !/history/*.html
 !/history/list.js
+!/history/songs/
+!/history/songs/*.js
