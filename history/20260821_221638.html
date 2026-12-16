@@ -52,7 +52,11 @@ h1{margin:0 0 .55rem;font-size:1.2rem}
 .sc-tier{font-weight:700;color:#7eb8ff;font-size:.82rem;min-width:3.6rem}
 .sc-title{font-size:.86rem;word-break:break-word}
 .sc-changes{display:flex;flex-wrap:wrap;gap:.35rem .9rem;align-items:center}
-.sc-chg{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-variant-numeric:tabular-nums}
+.sc-chg{display:inline-grid;align-items:center;column-gap:.35rem;font-size:.8rem;font-variant-numeric:tabular-nums}
+.sc-chg.is-lamp{grid-template-columns:2.2rem 5.4rem 1rem 5.4rem}
+.sc-chg.is-score{grid-template-columns:2.2rem 2.1rem 1.8rem 1rem 2.2rem 1.9rem 2.9rem}
+.sc-lamp{justify-self:start}
+.sc-num{text-align:right}
 .sc-kind{color:var(--muted);font-size:.72rem}
 .sc-lamp{display:inline-block;padding:.08rem .4rem;background:#2a3140;border-radius:4px;border-left:6px solid #555;font-size:.76rem;white-space:nowrap}
 .sc-arrow{color:var(--muted)}
@@ -136,6 +140,7 @@ h1{font-size:.95rem;margin:0 0 .4rem;line-height:2rem;max-width:calc(100% - 10.5
 .tab{padding:.3rem .5rem;font-size:.78rem;border-radius:5px}
 .tab-compare{margin-left:0}
 .sc-filter{margin-left:0}
+.sc-chg.is-empty{display:none}
 .sc-tier{min-width:2.8rem}
 .sc-level{padding:.6rem .7rem}
 .dan-badge{font-size:.66rem;padding:0 .1rem}
@@ -167,7 +172,7 @@ h1{font-size:.95rem;margin:0 0 .4rem;line-height:2rem;max-width:calc(100% - 10.5
 <header>
 <h1>IIDX Info</h1>
 <div class="header-toolbar">
-<nav class="tabs" role="tablist"><button type="button" class="tab active" data-board="dp10">DP10</button><button type="button" class="tab" data-board="dp11">DP11</button><button type="button" class="tab" data-board="dp12">DP12</button><button type="button" class="tab" data-board="stats">통계</button><span class="dan-badge" title="최고 합격 단위"><span class="dan-line"><b>DP</b> : -</span><span class="dan-line"><b>SP</b> : -</span></span><span class="tab-gap" aria-hidden="true"></span><button type="button" class="tab" data-board="sp10">SP10</button><button type="button" class="tab" data-board="sp11">SP11</button><button type="button" class="tab" data-board="sp12">SP12</button><button type="button" class="tab" data-board="sp-stats">통계</button><button type="button" class="tab tab-compare" data-board="stats-compare">통계 비교</button><button type="button" class="tab" data-board="compare">비교</button></nav>
+<nav class="tabs" role="tablist"><button type="button" class="tab active" data-board="dp10">DP10</button><button type="button" class="tab" data-board="dp11">DP11</button><button type="button" class="tab" data-board="dp12">DP12</button><button type="button" class="tab" data-board="stats">DP 통계</button><span class="dan-badge" title="최고 합격 단위"><span class="dan-line"><b>DP</b> : -</span><span class="dan-line"><b>SP</b> : -</span></span><span class="tab-gap" aria-hidden="true"></span><button type="button" class="tab" data-board="sp10">SP10</button><button type="button" class="tab" data-board="sp11">SP11</button><button type="button" class="tab" data-board="sp12">SP12</button><button type="button" class="tab" data-board="sp-stats">SP 통계</button><button type="button" class="tab tab-compare" data-board="stats-compare">전체 통계</button><button type="button" class="tab" data-board="compare">비교</button></nav>
 <div class="header-actions"><select id="snapshot-select" class="snap-select" title="기록 선택" data-current="20260821_221638"><option value="20260821_221638">20260821_221638</option></select><button type="button" id="btn-capture" class="capture-btn" title="Save board as PNG" aria-label="Save board as PNG"><svg class="capture-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 4l1.2-2h3.6L15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4zm3 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-2.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></button></div>
 </div>
 <div class="search-wrap">
@@ -29866,8 +29871,10 @@ max: 3814"><span class="version">TRI</span><span class="name">お米の美味し
             head.appendChild(el("span", "sc-title", r[1] + (r[2] === "H" || r[2] === "L" ? " [" + r[2] + "]" : "")));
             row.appendChild(head);
             var ch = el("div", "sc-changes");
+            // Empty slots keep the clear/score columns lined up across rows.
+            if (!c.lamp && filter === "all") ch.appendChild(el("span", "sc-chg is-lamp is-empty"));
             if (c.lamp && filter !== "score"){
-              var g = el("span", "sc-chg");
+              var g = el("span", "sc-chg is-lamp");
               g.appendChild(el("span", "sc-kind", "클리어"));
               g.appendChild(lampChip(c.la)); g.appendChild(el("span", "sc-arrow", "→")); g.appendChild(lampChip(c.lb));
               if (c.lb < c.la) g.classList.add("is-down");
@@ -29875,14 +29882,17 @@ max: 3814"><span class="version">TRI</span><span class="name">お米の美味し
             }
             if (c.score && filter !== "clear"){
               var d = c.pb - c.pa;
-              var s = el("span", "sc-chg");
+              var s = el("span", "sc-chg is-score");
               s.appendChild(el("span", "sc-kind", "스코어"));
-              s.appendChild(el("span", "sc-score", (c.pa || "-") + (c.ka ? " " + c.ka : "")));
+              s.appendChild(el("span", "sc-score sc-num", c.pa || ""));
+              s.appendChild(el("span", "sc-score", c.pa ? c.ka : "-"));
               s.appendChild(el("span", "sc-arrow", "→"));
-              s.appendChild(el("span", "sc-score is-new", c.pb + (c.kb ? " " + c.kb : "")));
+              s.appendChild(el("span", "sc-score sc-num is-new", c.pb));
+              s.appendChild(el("span", "sc-score is-new", c.kb));
               s.appendChild(el("span", "cmp-d " + (d > 0 ? "is-up" : "is-down"), c.pa ? (d > 0 ? "+" : "") + d : "NEW"));
               ch.appendChild(s);
             }
+            if (!c.score && filter === "all") ch.appendChild(el("span", "sc-chg is-score is-empty"));
             row.appendChild(ch);
             sec.appendChild(row);
           });
@@ -29915,7 +29925,7 @@ max: 3814"><span class="version">TRI</span><span class="name">お米の美味し
 </script></div>
 <script>
 (function(){
-  var tabs = document.querySelectorAll(".tab");
+  var tabs = document.querySelectorAll(".tab[data-board]");
   var panels = document.querySelectorAll(".board-panel");
   function show(id){
     tabs.forEach(function(t){ t.classList.toggle("active", t.getAttribute("data-board")===id); });
@@ -30110,7 +30120,7 @@ max: 3814"><span class="version">TRI</span><span class="name">お米の美味し
       alert("html2canvas not loaded. Check internet or open via http://localhost");
       return;
     }
-    var activeTab = document.querySelector(".tab.active");
+    var activeTab = document.querySelector(".tab[data-board].active");
     var boardId = activeTab ? activeTab.getAttribute("data-board") : "board";
     var label = activeTab ? activeTab.textContent.trim() : "tier";
     var panel = document.querySelector(".board-panel.active");
