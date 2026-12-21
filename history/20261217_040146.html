@@ -43,6 +43,27 @@ h1{margin:0 0 .55rem;font-size:1.2rem}
 .cmp-d.is-down{color:#ff7a70}
 .cmp-empty{color:var(--muted)}
 .sc-filter{display:inline-flex;gap:.3rem;margin-left:.4rem}
+.pb-grid{display:grid;grid-template-columns:repeat(5,minmax(0,285px));gap:.9rem}
+.popn-board .tier-block{margin-bottom:1.2rem}
+.popn-board .tier-block + .tier-block{border-top:2px solid #4a5568;padding-top:1.2rem}
+.pb-cell{flex:1;min-width:0;position:relative;background:var(--panel);border:1px solid var(--border);border-radius:4px;line-height:0}
+.pb-item{display:flex;align-items:center;gap:.4rem;min-width:0}
+.pb-slot{flex:none;width:32px;height:32px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;background:#12151b;border:1px solid #7d8796;border-radius:5px}
+.pb-medal{flex:none;width:36px;height:36px}
+.pb-cell.many-notes{border-color:#ff3b3b;box-shadow:0 0 0 2px #ff3b3b}
+.pb-img{display:block;width:100%;height:auto;border-radius:3px}
+.pb-fallback{display:none}
+.pb-cell.no-img{aspect-ratio:244/58;display:flex;align-items:center;justify-content:center;padding:0 .4rem;line-height:1.15}
+.pb-cell.no-img .pb-fallback{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:.74rem;color:var(--muted);text-align:center;overflow:hidden}
+.ps-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,27rem),1fr));gap:1rem}
+.ps-body{display:flex;gap:1.25rem;align-items:center;justify-content:center}
+.ps-donut{flex:0 1 180px;min-width:0;height:auto}
+.ps-num{fill:var(--text);font-size:23px;font-weight:700;text-anchor:middle}
+.ps-pct{fill:var(--muted);font-size:15px;text-anchor:middle}
+.ps-list{flex:none;list-style:none;margin:0;padding:0;display:grid;gap:.4rem;font-size:.92rem}
+.ps-list li{display:grid;grid-template-columns:4.4rem 2.6rem;gap:.5rem;align-items:center;justify-items:center;min-height:32px}
+.ps-list b{justify-self:end;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.pb-count{display:block;font-size:.72rem;color:var(--muted);font-weight:400;margin-top:.15rem}
 .sc-filter .tab{padding:.3rem .65rem;font-size:.8rem}
 .sc-out{display:flex;flex-direction:column;gap:1rem}
 .sc-level{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:.75rem 1rem}
@@ -141,6 +162,13 @@ h1{font-size:.95rem;margin:0 0 .4rem;line-height:2rem;max-width:calc(100% - 10.5
 .tab-compare{margin-left:0}
 .sc-filter{margin-left:0}
 .sc-chg.is-empty{display:none}
+.pb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+.pb-item{gap:.25rem}
+.pb-slot{width:24px;height:24px;border-radius:4px}
+.pb-medal{width:27px;height:27px}
+.ps-body{gap:.75rem}
+.ps-list{font-size:.84rem;gap:.3rem}
+.ps-list li{grid-template-columns:4.2rem 2rem;min-height:24px}
 .sc-tier{min-width:2.8rem}
 .sc-level{padding:.6rem .7rem}
 .dan-badge{font-size:.66rem;padding:0 .1rem}
@@ -172,7 +200,7 @@ h1{font-size:.95rem;margin:0 0 .4rem;line-height:2rem;max-width:calc(100% - 10.5
 <header>
 <h1>IIDX Info</h1>
 <div class="header-toolbar">
-<nav class="tabs" role="tablist"><button type="button" class="tab active" data-board="dp10">DP10</button><button type="button" class="tab" data-board="dp11">DP11</button><button type="button" class="tab" data-board="dp12">DP12</button><button type="button" class="tab" data-board="stats">DP 통계</button><span class="dan-badge" title="최고 합격 단위"><span class="dan-line"><b>DP</b> : 八段</span><span class="dan-line"><b>SP</b> : 八段</span></span><span class="tab-gap" aria-hidden="true"></span><button type="button" class="tab" data-board="sp10">SP10</button><button type="button" class="tab" data-board="sp11">SP11</button><button type="button" class="tab" data-board="sp12">SP12</button><button type="button" class="tab" data-board="sp-stats">SP 통계</button><button type="button" class="tab tab-compare" data-board="stats-compare">전체 통계</button><button type="button" class="tab" data-board="compare">비교</button></nav>
+<nav class="tabs" role="tablist"><button type="button" class="tab active" data-board="dp10">DP10</button><button type="button" class="tab" data-board="dp11">DP11</button><button type="button" class="tab" data-board="dp12">DP12</button><button type="button" class="tab" data-board="stats">DP 통계</button><span class="dan-badge" title="최고 합격 단위"><span class="dan-line"><b>DP</b> : 八段</span><span class="dan-line"><b>SP</b> : 八段</span></span><span class="tab-gap" aria-hidden="true"></span><button type="button" class="tab" data-board="sp10">SP10</button><button type="button" class="tab" data-board="sp11">SP11</button><button type="button" class="tab" data-board="sp12">SP12</button><button type="button" class="tab" data-board="sp-stats">SP 통계</button><button type="button" class="tab tab-compare" data-board="stats-compare">전체 통계</button><button type="button" class="tab" data-board="compare">비교</button><button type="button" class="tab" data-board="popn-49">49</button><button type="button" class="tab" data-board="popn-48">48</button><button type="button" class="tab" data-board="popn-47">47</button><button type="button" class="tab" data-board="popn-stats">팝픈통계</button></nav>
 <div class="header-actions"><select id="snapshot-select" class="snap-select" title="기록 선택" data-current="20261217_040146"><option value="20261217_040146">20261217_040146</option></select><button type="button" id="btn-capture" class="capture-btn" title="Save board as PNG" aria-label="Save board as PNG"><svg class="capture-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M9 4l1.2-2h3.6L15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h4zm3 14a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-2.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></button></div>
 </div>
 <div class="search-wrap">
@@ -29907,6 +29935,1126 @@ max: 3664"><span class="version">? 🔒</span><span class="name">Cosmic ERA</spa
     selB.onchange = render;
     refreshB();
   };
+})();
+</script></div><div id="board-popn-49" class="board-panel popn-board" role="tabpanel"><p class="sub board-stats">pop&#39;n music Lv49 난이도표 &mdash; 101곡 | 배너 101곡 | 표: popn.wiki (2026-12-21) · 배너: RemyWiki</p><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">최상+<span class="pb-count">6</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="フォレストファンク(EX)
+嵐の唄
+別格(+1.114±0.2)"><img class="pb-img" data-src="popn/banners/1955fbddf560.png" alt="嵐の唄" loading="lazy"><span class="pb-fallback">フォレストファンク(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="クラシック8(EX)
+Line Times
+別格(+1.073±0.3)"><img class="pb-img" data-src="popn/banners/dd66098dd6aa.png" alt="Line Times" loading="lazy"><span class="pb-fallback">クラシック8(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="アディクティヴショータイム(EX)
+24/7 Popperz
+別格(+1.067±0.2)"><img class="pb-img" data-src="popn/banners/84726d42a2ec.png" alt="24/7 Popperz" loading="lazy"><span class="pb-fallback">アディクティヴショータイム(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="エデン(EX)
+AVEL
+別格(+1.032±0.2)"><img class="pb-img" data-src="popn/banners/bff4d452fb79.png" alt="AVEL" loading="lazy"><span class="pb-fallback">エデン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="パーカッシヴ3(EX)
+西馬込交通曲
+別格(+1.026±0.2)"><img class="pb-img" data-src="popn/banners/d629bc3d9db1.png" alt="西馬込交通曲" loading="lazy"><span class="pb-fallback">パーカッシヴ3(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="リナシタ(EX)
+uən
+別格(+1.009±0.2)"><img class="pb-img" data-src="popn/banners/068b5d4d14d5.png" alt="uən" loading="lazy"><span class="pb-fallback">リナシタ(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">최상<span class="pb-count">5</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ヘビーメタル(EX)
+I&#x27;m on Fire
+強(+0.936±0.4)"><img class="pb-img" data-src="popn/banners/076d6b212c66.png" alt="I&#x27;m on Fire" loading="lazy"><span class="pb-fallback">ヘビーメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="スレノディ(EX)
+ピアノ独奏無言歌 &quot;灰燼&quot;
+強(+0.936±0.3)"><img class="pb-img" data-src="popn/banners/2e0465bddafb.png" alt="ピアノ独奏無言歌 &quot;灰燼&quot;" loading="lazy"><span class="pb-fallback">スレノディ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="ギャラクティックマーチ Ⓤ (EX)
+MADSPEED狂信道 Ⓤ
+強(+0.907±0.2)"><img class="pb-img" data-src="popn/banners/763b12d3fea7.png" alt="MADSPEED狂信道 Ⓤ" loading="lazy"><span class="pb-fallback">ギャラクティックマーチ Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="シンフォニックセイバー2(EX)
+K∀MUY
+強(+0.739±0.2)"><img class="pb-img" data-src="popn/banners/2e872eb10f90.png" alt="K∀MUY" loading="lazy"><span class="pb-fallback">シンフォニックセイバー2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="スケールアウト(EX)
+BabeL 〜Next Story〜
+強(+0.704±0.2)"><img class="pb-img" data-src="popn/banners/bd48a5b9bad4.png" alt="BabeL 〜Next Story〜" loading="lazy"><span class="pb-fallback">スケールアウト(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">상<span class="pb-count">10</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="マッスルガバ(EX)
+pump up dA CORE
+強(+0.678±0.3)"><img class="pb-img" data-src="popn/banners/11b088f166bd.png" alt="pump up dA CORE" loading="lazy"><span class="pb-fallback">マッスルガバ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ハードサイスピードコア(EX)
+RUINA
+強(+0.672±0.3)"><img class="pb-img" data-src="popn/banners/1cc2f560b3d1.png" alt="RUINA" loading="lazy"><span class="pb-fallback">ハードサイスピードコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="萌えおこし電波ソング Ⓤ (EX)
+めうめうぺったんたん！！ Ⓤ
+強(+0.623±0.3)"><img class="pb-img" data-src="popn/banners/b9331671dc87.png" alt="めうめうぺったんたん！！ Ⓤ" loading="lazy"><span class="pb-fallback">萌えおこし電波ソング Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_j.png" alt="medal j"></span><div class="pb-cell many-notes" title="ニエンテ(EX)
+neu
+強(+0.587±0.3)"><img class="pb-img" data-src="popn/banners/b5f70ca6cbc0.png" alt="neu" loading="lazy"><span class="pb-fallback">ニエンテ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="スペースレクイエム(EX)
+Zirkfied
+強(+0.575±0.3)"><img class="pb-img" data-src="popn/banners/6ee6daaed40c.png" alt="Zirkfied" loading="lazy"><span class="pb-fallback">スペースレクイエム(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell many-notes" title="パワーダンプ(EX)
+激走！！ヤング☆ダンプ！
+強(+0.519±0.3)"><img class="pb-img" data-src="popn/banners/4a07bd4b362b.png" alt="激走！！ヤング☆ダンプ！" loading="lazy"><span class="pb-fallback">パワーダンプ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="ブレイヴセイバー(EX)
+世界の果てに約束の凱歌を -Advent-
+強(+0.518±0.3)"><img class="pb-img" data-src="popn/banners/4e3688cb0a3e.png" alt="世界の果てに約束の凱歌を -Advent-" loading="lazy"><span class="pb-fallback">ブレイヴセイバー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="スイーツプログレッシヴ Ⓤ (EX)
+ちくわパフェだよ☆CKP Ⓤ
+強(+0.496±0.3)"><img class="pb-img" data-src="popn/banners/8ef6f7991be4.png" alt="ちくわパフェだよ☆CKP Ⓤ" loading="lazy"><span class="pb-fallback">スイーツプログレッシヴ Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="カオステイスト(EX)
+ジオメトリック∮ティーパーティー
+強(+0.409±0.2)"><img class="pb-img" data-src="popn/banners/578a3c7ce778.png" alt="ジオメトリック∮ティーパーティー" loading="lazy"><span class="pb-fallback">カオステイスト(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="クラシック9(EX)
+Hell? or Heaven?
+強(+0.409±0.4)"><img class="pb-img" data-src="popn/banners/04eb8d8a03df.png" alt="Hell? or Heaven?" loading="lazy"><span class="pb-fallback">クラシック9(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">중상<span class="pb-count">18</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エンチャントバロック(EX)
+Hades Doll
+中(+0.395±0.3)"><img class="pb-img" data-src="popn/banners/fc71cd0f7eb1.png" alt="Hades Doll" loading="lazy"><span class="pb-fallback">エンチャントバロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="レヴェラチューン Ⓤ (EX)
+Fate No.23 Ⓤ
+中(+0.380±0.4)"><img class="pb-img" data-src="popn/banners/6860f343bd1f.png" alt="Fate No.23 Ⓤ" loading="lazy"><span class="pb-fallback">レヴェラチューン Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ナイトメアプリマ(EX)
+Candy Crime Toe Shoes
+中(+0.365±0.4)"><img class="pb-img" data-src="popn/banners/59699cf50407.png" alt="Candy Crime Toe Shoes" loading="lazy"><span class="pb-fallback">ナイトメアプリマ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="IDM Ⓤ (EX)
+ZETA～素数の世界と超越者～ Ⓤ
+中(+0.357±0.5)"><img class="pb-img" data-src="popn/banners/6148565325e2.png" alt="ZETA～素数の世界と超越者～ Ⓤ" loading="lazy"><span class="pb-fallback">IDM Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ヨーロピアンブレイクコア2(EX)
+真夜中のun thé noir
+中(+0.345±0.3)"><img class="pb-img" data-src="popn/banners/b330fcc103e7.png" alt="真夜中のun thé noir" loading="lazy"><span class="pb-fallback">ヨーロピアンブレイクコア2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="トランス(EX)
+No Border
+中(+0.315±0.4)"><img class="pb-img" data-src="popn/banners/1cf27712781a.png" alt="No Border" loading="lazy"><span class="pb-fallback">トランス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="フードファイト(EX)
+ホットドッグドカぐいレース!!!!
+中(+0.278±0.4)"><img class="pb-img" data-src="popn/banners/5263398c746b.png" alt="ホットドッグドカぐいレース!!!!" loading="lazy"><span class="pb-fallback">フードファイト(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="ミュージックゲームトラディショナル(EX)
+Triple Cross
+中(+0.272±0.3)"><img class="pb-img" data-src="popn/banners/a96f2895c69b.png" alt="Triple Cross" loading="lazy"><span class="pb-fallback">ミュージックゲームトラディショナル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="リスク+バキューム(EX)
+Triple Counter
+中(+0.255±0.4)"><img class="pb-img" data-src="popn/banners/37c4739bcfc6.png" alt="Triple Counter" loading="lazy"><span class="pb-fallback">リスク+バキューム(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="アンセムコア(EX)
+perditus†paradisus
+中(+0.253±0.3)"><img class="pb-img" data-src="popn/banners/5c84417dab8e.png" alt="perditus†paradisus" loading="lazy"><span class="pb-fallback">アンセムコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="デカダンブレイクス(EX)
+彼岸花
+中(+0.252±0.3)"><img class="pb-img" data-src="popn/banners/2adfa407ad67.png" alt="彼岸花" loading="lazy"><span class="pb-fallback">デカダンブレイクス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="トランセンデンタルエチュード(EX)
+DIAVOLO
+中(+0.232±0.5)"><img class="pb-img" data-src="popn/banners/a66bf2c247c0.png" alt="DIAVOLO" loading="lazy"><span class="pb-fallback">トランセンデンタルエチュード(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="ジャッジメントシンフォニックスピードコア(EX)
+断罪のミメシス
+中(+0.213±0.5)"><img class="pb-img" data-src="popn/banners/8aac460f3645.png" alt="断罪のミメシス" loading="lazy"><span class="pb-fallback">ジャッジメントシンフォニックスピードコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ファンタジー(EX)
+StrayedCatz
+中(+0.212±0.4)"><img class="pb-img" data-src="popn/banners/7a3f7824be7e.png" alt="StrayedCatz" loading="lazy"><span class="pb-fallback">ファンタジー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="インフィニットブラスター(EX)
+INF-B《L-aste-R》
+中(+0.192±0.3)"><img class="pb-img" data-src="popn/banners/ee9c6f2fc689.png" alt="INF-B《L-aste-R》" loading="lazy"><span class="pb-fallback">インフィニットブラスター(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="オイパンク∞(EX)
+限界食堂
+中(+0.183±0.3)"><img class="pb-img" data-src="popn/banners/0bc109f6e999.png" alt="限界食堂" loading="lazy"><span class="pb-fallback">オイパンク∞(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ピタゴラス的不完全性破壊衝動音律(ハンマーによる)(EX)
+最小三倍完全数
+中(+0.150±0.4)"><img class="pb-img" data-src="popn/banners/b3ec3f5eab49.png" alt="最小三倍完全数" loading="lazy"><span class="pb-fallback">ピタゴラス的不完全性破壊衝動音律(ハンマーによる)(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="ハイテックレイヴ(EX)
+ΩVERSOUL
+中(+0.147±0.3)"><img class="pb-img" data-src="popn/banners/fa2c6860fbe2.png" alt="ΩVERSOUL" loading="lazy"><span class="pb-fallback">ハイテックレイヴ(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">중<span class="pb-count">21</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="プログレッシブ(EX)
+天泣
+中(+0.122±0.3)"><img class="pb-img" data-src="popn/banners/f94390e17573.png" alt="天泣" loading="lazy"><span class="pb-fallback">プログレッシブ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アラビアンプログレ(EX)
+Unknown Region
+中(+0.120±0.4)"><img class="pb-img" data-src="popn/banners/55ec900446c9.png" alt="Unknown Region" loading="lazy"><span class="pb-fallback">アラビアンプログレ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="アンジェリーク(EX)
+ma plume
+中(+0.101±0.4)"><img class="pb-img" data-src="popn/banners/2332cee9b2ee.png" alt="ma plume" loading="lazy"><span class="pb-fallback">アンジェリーク(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="オイパンク(EX)
+悲しいね
+中(+0.085±0.7)"><img class="pb-img" data-src="popn/banners/37efae2af630.png" alt="悲しいね" loading="lazy"><span class="pb-fallback">オイパンク(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ジャッジメント(EX)
+終末を追う者
+中(+0.082±0.4)"><img class="pb-img" data-src="popn/banners/465df538e1d5.png" alt="終末を追う者" loading="lazy"><span class="pb-fallback">ジャッジメント(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="エフェメラル(EX)
+Innocence
+中(+0.082±0.3)"><img class="pb-img" data-src="popn/banners/0a78e1d34361.png" alt="Innocence" loading="lazy"><span class="pb-fallback">エフェメラル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="シンフォニックセイバー(EX)
+RINИE
+中(+0.075±0.3)"><img class="pb-img" data-src="popn/banners/010503b593a1.png" alt="RINИE" loading="lazy"><span class="pb-fallback">シンフォニックセイバー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="クラシック11(EX)
+想い出をありがとう
+中(+0.068±0.5)"><img class="pb-img" data-src="popn/banners/f65d8ffaf66f.png" alt="想い出をありがとう" loading="lazy"><span class="pb-fallback">クラシック11(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="カウボーイ(EX)
+Blue River
+中(+0.067±0.3)"><img class="pb-img" data-src="popn/banners/0b0819363512.png" alt="Blue River" loading="lazy"><span class="pb-fallback">カウボーイ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ブレイヴファンファーレ(EX)
+世界の果てに約束の凱歌を
+中(+0.056±0.4)"><img class="pb-img" data-src="popn/banners/f6d59a6041f9.png" alt="世界の果てに約束の凱歌を" loading="lazy"><span class="pb-fallback">ブレイヴファンファーレ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="トランセンデンタルバリエーション(EX)
+virkatoの主題によるperson09風超絶技巧変奏曲
+中(+0.053±0.3)"><img class="pb-img" data-src="popn/banners/2b99da687df7.png" alt="virkatoの主題によるperson09風超絶技巧変奏曲" loading="lazy"><span class="pb-fallback">トランセンデンタルバリエーション(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="プログレッシブバロック(EX)
+Übertreffen
+中(+0.041±0.3)"><img class="pb-img" data-src="popn/banners/ea6de3f79085.png" alt="Übertreffen" loading="lazy"><span class="pb-fallback">プログレッシブバロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="重奏戦記(EX)
+葬送のエウロパ
+中(-0.005±0.3)"><img class="pb-img" data-src="popn/banners/179dc80e509e.png" alt="葬送のエウロパ" loading="lazy"><span class="pb-fallback">重奏戦記(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell many-notes" title="インボルク(EX)
+生命の焔纏いて
+中(-0.016±0.3)"><img class="pb-img" data-src="popn/banners/382df3bf03f6.png" alt="生命の焔纏いて" loading="lazy"><span class="pb-fallback">インボルク(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell many-notes" title="ハードルネッサンス(EX)
+Elemental Creation
+中(-0.025±0.4)"><img class="pb-img" data-src="popn/banners/55479dc9f4f7.png" alt="Elemental Creation" loading="lazy"><span class="pb-fallback">ハードルネッサンス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="ラメント Ⓤ (EX)
+雫 Ⓤ
+中(-0.032±0.4)"><img class="pb-img" data-src="popn/banners/c9d84af76910.png" alt="雫 Ⓤ" loading="lazy"><span class="pb-fallback">ラメント Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アンセムトランス(EX)
+Vinculum stellarum
+中(-0.041±0.3)"><img class="pb-img" data-src="popn/banners/9808ec7c25cf.png" alt="Vinculum stellarum" loading="lazy"><span class="pb-fallback">アンセムトランス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ドラムステップ(EX)
+Megalara Garuda
+中(-0.049±0.4)"><img class="pb-img" data-src="popn/banners/a54d27637c61.png" alt="Megalara Garuda" loading="lazy"><span class="pb-fallback">ドラムステップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="クラシック12(EX)
+Festum Duodecimum!
+中(-0.067±0.4)"><img class="pb-img" data-src="popn/banners/bd0bc92560d7.png" alt="Festum Duodecimum!" loading="lazy"><span class="pb-fallback">クラシック12(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="ヤマトスピリット(EX)
+粋 -IKI-
+中(-0.091±0.3)"><img class="pb-img" data-src="popn/banners/415ad7b62a92.png" alt="粋 -IKI-" loading="lazy"><span class="pb-fallback">ヤマトスピリット(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="激辛コア(EX)
+MAX KARAI
+中(-0.109±0.4)"><img class="pb-img" data-src="popn/banners/94e9265f2b5d.png" alt="MAX KARAI" loading="lazy"><span class="pb-fallback">激辛コア(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">중하<span class="pb-count">16</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="メタリックオペラ(EX)
+Geiselhaus
+中(-0.147±0.3)"><img class="pb-img" data-src="popn/banners/e798c6176f03.png" alt="Geiselhaus" loading="lazy"><span class="pb-fallback">メタリックオペラ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="C18H27NO3(EX)
+C18H27NO3
+中(-0.147±0.3)"><img class="pb-img" data-src="popn/banners/9acd2c564106.png" alt="C18H27NO3" loading="lazy"><span class="pb-fallback">C18H27NO3(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell many-notes" title="ハイスピードラブ一首(EX)
+恋歌疾風！かるたクイーンいろは
+中(-0.160±0.3)"><img class="pb-img" data-src="popn/banners/90ba43fa07c9.png" alt="恋歌疾風！かるたクイーンいろは" loading="lazy"><span class="pb-fallback">ハイスピードラブ一首(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ボッサガバ(EX)
+Bossa Gabba
+中(-0.167±0.5)"><img class="pb-img" data-src="popn/banners/2fea8fceadef.png" alt="Bossa Gabba" loading="lazy"><span class="pb-fallback">ボッサガバ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="オービタルスチームパンク(EX)
+未完成ノ蒸氣驅動乙女
+中(-0.180±0.4)"><img class="pb-img" data-src="popn/banners/bf3be9bb23ea.png" alt="未完成ノ蒸氣驅動乙女" loading="lazy"><span class="pb-fallback">オービタルスチームパンク(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="バトルプログレッシブ(EX)
+Step forward
+中(-0.192±0.4)"><img class="pb-img" data-src="popn/banners/aaf8ed898a06.png" alt="Step forward" loading="lazy"><span class="pb-fallback">バトルプログレッシブ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ビーストナイトメア(EX)
+CHERNOBOG
+中(-0.208±0.4)"><img class="pb-img" data-src="popn/banners/88637c2af490.png" alt="CHERNOBOG" loading="lazy"><span class="pb-fallback">ビーストナイトメア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="アンセム(EX)
+天空の夜明け
+中(-0.220±0.3)"><img class="pb-img" data-src="popn/banners/7cd09509f74d.png" alt="天空の夜明け" loading="lazy"><span class="pb-fallback">アンセム(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_i.png" alt="medal i"></span><div class="pb-cell" title="ボルテックスクロスオーバー(EX)
+XROSS INFECTION
+中(-0.225±0.3)"><img class="pb-img" data-src="popn/banners/18a636540ec1.png" alt="XROSS INFECTION" loading="lazy"><span class="pb-fallback">ボルテックスクロスオーバー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="エタニティ(EX)
+QuoN
+中(-0.235±0.2)"><img class="pb-img" data-src="popn/banners/502bf185026b.png" alt="QuoN" loading="lazy"><span class="pb-fallback">エタニティ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_i.png" alt="medal i"></span><div class="pb-cell" title="ジールコンチェルト(EX)
+zeeros
+中(-0.235±0.4)"><img class="pb-img" data-src="popn/banners/fcb8c012e714.png" alt="zeeros" loading="lazy"><span class="pb-fallback">ジールコンチェルト(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ルイナススピリチュアル(EX)
+Remain
+中(-0.302±0.4)"><img class="pb-img" data-src="popn/banners/5264e7211b5c.png" alt="Remain" loading="lazy"><span class="pb-fallback">ルイナススピリチュアル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エピックレクイエム(EX)
+Lachryma《Re:Queen&#x27;M》
+中(-0.320±0.4)"><img class="pb-img" data-src="popn/banners/c388013c3180.png" alt="Lachryma《Re:Queen&#x27;M》" loading="lazy"><span class="pb-fallback">エピックレクイエム(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ゾディアックオラクル7(EX)
+アストライアの双皿
+中(-0.323±0.5)"><img class="pb-img" data-src="popn/banners/612748176072.png" alt="アストライアの双皿" loading="lazy"><span class="pb-fallback">ゾディアックオラクル7(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ヘルメタル(EX)
+Satan
+中(-0.350±0.5)"><img class="pb-img" data-src="popn/banners/47a1a811d137.png" alt="Satan" loading="lazy"><span class="pb-fallback">ヘルメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エンピリアルハイドロアートコア(EX)
+VOLAQUAS
+中(-0.379±0.4)"><img class="pb-img" data-src="popn/banners/015e5f0b10fc.png" alt="VOLAQUAS" loading="lazy"><span class="pb-fallback">エンピリアルハイドロアートコア(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">하<span class="pb-count">11</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ゾディアックパラレル13(EX)
+trideca
+弱(-0.408±0.4)"><img class="pb-img" data-src="popn/banners/aa95f7ebf459.png" alt="trideca" loading="lazy"><span class="pb-fallback">ゾディアックパラレル13(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="オイパンク0(EX)
+ブタパンチのテーマ
+弱(-0.424±0.4)"><img class="pb-img" data-src="popn/banners/1749ffee9ad5.png" alt="ブタパンチのテーマ" loading="lazy"><span class="pb-fallback">オイパンク0(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="プレデターコア(EX)
+Prey
+弱(-0.440±0.4)"><img class="pb-img" data-src="popn/banners/f159e987902d.png" alt="Prey" loading="lazy"><span class="pb-fallback">プレデターコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ポストロック(EX)
+moon_child
+弱(-0.447±0.3)"><img class="pb-img" data-src="popn/banners/bec856389041.png" alt="moon_child" loading="lazy"><span class="pb-fallback">ポストロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エグゾーストクライマックスコア(EX)
+Black Emperor
+弱(-0.514±0.3)"><img class="pb-img" data-src="popn/banners/ed61a4337de2.png" alt="Black Emperor" loading="lazy"><span class="pb-fallback">エグゾーストクライマックスコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="スクリーン(EX)
+GALAXY FOREST 11.6&amp;12
+弱(-0.533±0.4)"><img class="pb-img" data-src="popn/banners/169c040bd036.png" alt="GALAXY FOREST 11.6&amp;12" loading="lazy"><span class="pb-fallback">スクリーン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="クリティカルケルト(EX)
+竜を狩る者
+弱(-0.542±0.3)"><img class="pb-img" data-src="popn/banners/8e55ff1e90b7.png" alt="竜を狩る者" loading="lazy"><span class="pb-fallback">クリティカルケルト(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="リベリオンメタル(EX)
+明滅の果てに
+弱(-0.564±0.4)"><img class="pb-img" data-src="popn/banners/3fd4e40c73c9.png" alt="明滅の果てに" loading="lazy"><span class="pb-fallback">リベリオンメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="シュヴァルツァー Ⓤ (EX)
+Versa Ⓤ
+弱(-0.578±0.6)"><img class="pb-img" data-src="popn/banners/4d48f782cc91.png" alt="Versa Ⓤ" loading="lazy"><span class="pb-fallback">シュヴァルツァー Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="バトルダンス Ⓤ (EX)
+シャムシールの舞 Ⓤ
+弱(-0.620±0.4)"><img class="pb-img" data-src="popn/banners/9fd0dc817cb6.png" alt="シャムシールの舞 Ⓤ" loading="lazy"><span class="pb-fallback">バトルダンス Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アンセム(EX)
+Sky High
+弱(-0.662±0.3)"><img class="pb-img" data-src="popn/banners/d6a62eee6c0e.png" alt="Sky High" loading="lazy"><span class="pb-fallback">アンセム(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">최하<span class="pb-count">8</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ブラッドメタル(EX)
+IX
+弱(-0.702±0.3)"><img class="pb-img" data-src="popn/banners/b04dce27f8e5.png" alt="IX" loading="lazy"><span class="pb-fallback">ブラッドメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ピアノクロニクル(EX)
+バッドエンド・シンドローム
+弱(-0.715±0.3)"><img class="pb-img" data-src="popn/banners/2c353600838f.png" alt="バッドエンド・シンドローム" loading="lazy"><span class="pb-fallback">ピアノクロニクル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="プログレッシブロック(EX)
+Timepiece phase II
+弱(-0.731±0.3)"><img class="pb-img" data-src="popn/banners/2a6b88462787.png" alt="Timepiece phase II" loading="lazy"><span class="pb-fallback">プログレッシブロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ヴェラム(EX)
+Eine Haube 〜聖地の果てにあるもの〜
+弱(-0.755±0.3)"><img class="pb-img" data-src="popn/banners/d261cc208d57.png" alt="Eine Haube 〜聖地の果てにあるもの〜" loading="lazy"><span class="pb-fallback">ヴェラム(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="カモフラージュプログレ(EX)
+the Chameleon
+弱(-0.762±0.4)"><img class="pb-img" data-src="popn/banners/df2e02097fff.png" alt="the Chameleon" loading="lazy"><span class="pb-fallback">カモフラージュプログレ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ラップロック(EX)
+鎬
+弱(-0.783±0.4)"><img class="pb-img" data-src="popn/banners/b4522a7ef401.png" alt="鎬" loading="lazy"><span class="pb-fallback">ラップロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="アクアティックアリア(EX)
+SailRen
+弱(-0.800±0.2)"><img class="pb-img" data-src="popn/banners/510f600e366b.png" alt="SailRen" loading="lazy"><span class="pb-fallback">アクアティックアリア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="メカニカルアートコア(EX)
+Last Twilight
+弱(-0.962±0.2)"><img class="pb-img" data-src="popn/banners/fe5575dc6093.png" alt="Last Twilight" loading="lazy"><span class="pb-fallback">メカニカルアートコア(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">미정<span class="pb-count">6</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="カウボーイ2(EX)
+Red Mountain
+난이도 없음"><img class="pb-img" data-src="popn/banners/47a1192ee582.png" alt="Red Mountain" loading="lazy"><span class="pb-fallback">カウボーイ2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="スターリーハイパートランス(EX)
+Acrux
+난이도 없음"><img class="pb-img" data-src="popn/banners/fa526f63453c.png" alt="Acrux" loading="lazy"><span class="pb-fallback">スターリーハイパートランス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="セレスタル(EX)
+Oort
+난이도 없음"><img class="pb-img" data-src="popn/banners/8fdad3f252bb.png" alt="Oort" loading="lazy"><span class="pb-fallback">セレスタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="モノノケプログレッシヴ(EX)
+魍魎乱舞
+난이도 없음"><img class="pb-img" data-src="popn/banners/379e9356e751.png" alt="魍魎乱舞" loading="lazy"><span class="pb-fallback">モノノケプログレッシヴ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="レジェンダリ(EX)
+精霊都市リトラ・ミュネ
+난이도 없음"><img class="pb-img" data-src="popn/banners/5a41c547fb80.png" alt="精霊都市リトラ・ミュネ" loading="lazy"><span class="pb-fallback">レジェンダリ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="和風歌謡硬核音楽(EX)
+儚キ戀ノ幻想譚
+난이도 없음"><img class="pb-img" data-src="popn/banners/73d00f4f2598.png" alt="儚キ戀ノ幻想譚" loading="lazy"><span class="pb-fallback">和風歌謡硬核音楽(EX)</span></div></div></div></section><script>
+(function(){
+  var panel = document.currentScript.parentNode;
+  var root = /\/history\/[^\/]*$/.test(location.pathname) ? "../" : "";
+  panel.querySelectorAll("img.pb-img").forEach(function(img){
+    var cell = img.parentNode;
+    img.onerror = function(){ cell.classList.add("no-img"); img.remove(); };
+    img.src = root + img.getAttribute("data-src");
+  });
+  panel.querySelectorAll("img.pb-medal").forEach(function(img){
+    img.onerror = function(){ img.remove(); };
+    img.src = root + img.getAttribute("data-src");
+  });
+})();
+</script></div><div id="board-popn-48" class="board-panel popn-board" role="tabpanel"><p class="sub board-stats">pop&#39;n music Lv48 난이도표 &mdash; 185곡 | 배너 185곡 | 표: popn.wiki (2026-12-21) · 배너: RemyWiki</p><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">최상+<span class="pb-count">1</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="FMジャジーテック(EX)
+BitRacer
+詐称(+1.055±0.2)"><img class="pb-img" data-src="popn/banners/8258bfd28e1f.png" alt="BitRacer" loading="lazy"><span class="pb-fallback">FMジャジーテック(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">최상<span class="pb-count">25</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ミュージカルファンタジー(EX)
+円環のヴァルキュリア -lopulla tragedia-
+強(+0.995±0.2)"><img class="pb-img" data-src="popn/banners/1c33627d4413.png" alt="円環のヴァルキュリア -lopulla tragedia-" loading="lazy"><span class="pb-fallback">ミュージカルファンタジー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="レッスン(EX)
+POP-STEP-UP
+強(+0.978±0.4)"><img class="pb-img" data-src="popn/banners/3c997ca3bbdc.png" alt="POP-STEP-UP" loading="lazy"><span class="pb-fallback">レッスン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アレテイア(EX)
+Leaf
+強(+0.959±0.3)"><img class="pb-img" data-src="popn/banners/00fe42c277c7.png" alt="Leaf" loading="lazy"><span class="pb-fallback">アレテイア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="セルメタル(EX)
+多極性ニューロンの崩壊による人間の末路
+強(+0.955±0.3)"><img class="pb-img" data-src="popn/banners/7a1bc5c31ae0.png" alt="多極性ニューロンの崩壊による人間の末路" loading="lazy"><span class="pb-fallback">セルメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="ヒップロック4 Ⓤ (EX)
+路男 Ⓤ
+強(+0.952±0.3)"><img class="pb-img" data-src="popn/banners/07a974f73e0a.png" alt="路男 Ⓤ" loading="lazy"><span class="pb-fallback">ヒップロック4 Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell many-notes" title="ヒップロック3(EX)
+雪上断火
+強(+0.939±0.3)"><img class="pb-img" data-src="popn/banners/d9a476c456dc.png" alt="雪上断火" loading="lazy"><span class="pb-fallback">ヒップロック3(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="クリエイター(EX)
+創世ノート
+強(+0.937±0.3)"><img class="pb-img" data-src="popn/banners/4895511a7cee.png" alt="創世ノート" loading="lazy"><span class="pb-fallback">クリエイター(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="グランヂデス(EX)
+ULTRA BUTTERFLY（坤剛力）
+強(+0.932±0.3)"><img class="pb-img" data-src="popn/banners/59abcc693361.png" alt="ULTRA BUTTERFLY（坤剛力）" loading="lazy"><span class="pb-fallback">グランヂデス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="バイキング(EX)
+バイキングマン
+強(+0.930±0.3)"><img class="pb-img" data-src="popn/banners/3cf06ee83705.png" alt="バイキングマン" loading="lazy"><span class="pb-fallback">バイキング(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="プログレタンゴ(EX)
+Red Roses
+強(+0.928±0.3)"><img class="pb-img" data-src="popn/banners/84a2c001a422.png" alt="Red Roses" loading="lazy"><span class="pb-fallback">プログレタンゴ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="サイバーガガク(EX)
+Vairocana
+強(+0.927±0.4)"><img class="pb-img" data-src="popn/banners/d3d51477030f.png" alt="Vairocana" loading="lazy"><span class="pb-fallback">サイバーガガク(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="スターリーPDM(EX)
+Trixxxter
+強(+0.926±0.4)"><img class="pb-img" data-src="popn/banners/8010571e3a5e.png" alt="Trixxxter" loading="lazy"><span class="pb-fallback">スターリーPDM(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="オルタナティブアビス(EX)
+Klopfgeist
+強(+0.862±0.3)"><img class="pb-img" data-src="popn/banners/703a4e2e33e9.png" alt="Klopfgeist" loading="lazy"><span class="pb-fallback">オルタナティブアビス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="プログレ Ⓤ (EX)
+子供の落書き帳 Ⓤ
+強(+0.855±0.3)"><img class="pb-img" data-src="popn/banners/f34cedf6ac49.png" alt="子供の落書き帳 Ⓤ" loading="lazy"><span class="pb-fallback">プログレ Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ポップコーンパーティー2(EX)
+ミラクル☆喫茶
+強(+0.843±0.4)"><img class="pb-img" data-src="popn/banners/ea4df4d21994.png" alt="ミラクル☆喫茶" loading="lazy"><span class="pb-fallback">ポップコーンパーティー2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ゴシックナイトメア2(EX)
+JADAMGA
+強(+0.810±0.3)"><img class="pb-img" data-src="popn/banners/6c707a25daac.png" alt="JADAMGA" loading="lazy"><span class="pb-fallback">ゴシックナイトメア2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="リズミンコア(EX)
+LEAD Gravity(M)
+強(+0.807±0.3)"><img class="pb-img" data-src="popn/banners/7eb5abac6450.png" alt="LEAD Gravity(M)" loading="lazy"><span class="pb-fallback">リズミンコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ふること(EX)
+序
+強(+0.780±0.3)"><img class="pb-img" data-src="popn/banners/2722ecbeb014.png" alt="序" loading="lazy"><span class="pb-fallback">ふること(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="スピードダンス(EX)
+GAIA
+強(+0.762±0.4)"><img class="pb-img" data-src="popn/banners/6c6f0e7fce9e.png" alt="GAIA" loading="lazy"><span class="pb-fallback">スピードダンス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="グラヴィオール(EX)
+STULTI
+強(+0.752±0.4)"><img class="pb-img" data-src="popn/banners/429c6423872a.png" alt="STULTI" loading="lazy"><span class="pb-fallback">グラヴィオール(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ニューエイジ合掌コア(EX)
+御千手メディテーション
+強(+0.752±0.3)"><img class="pb-img" data-src="popn/banners/3ff2dd02615c.png" alt="御千手メディテーション" loading="lazy"><span class="pb-fallback">ニューエイジ合掌コア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ブラックアルバム(EX)
+OVERHEAT -Type P-
+強(+0.748±0.4)"><img class="pb-img" data-src="popn/banners/34c493fe3104.png" alt="OVERHEAT -Type P-" loading="lazy"><span class="pb-fallback">ブラックアルバム(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ハードルネッサンス2(EX)
+Evans
+強(+0.747±0.5)"><img class="pb-img" data-src="popn/banners/279388dc7558.png" alt="Evans" loading="lazy"><span class="pb-fallback">ハードルネッサンス2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ダークオーラ(EX)
+Metamorphose
+強(+0.709±0.4)"><img class="pb-img" data-src="popn/banners/05993ee90b97.png" alt="Metamorphose" loading="lazy"><span class="pb-fallback">ダークオーラ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="忍者メタル ポプコネ(EX)
+背水之陣(Kagutsuchi Remix)
+強(+0.702±0.3)"><img class="pb-img" data-src="popn/banners/95a1e774c6bf.png" alt="背水之陣(Kagutsuchi Remix)" loading="lazy"><span class="pb-fallback">忍者メタル ポプコネ(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">상<span class="pb-count">29</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="メイドメタル Ⓤ (EX)
+ホーンテッド★メイドランチ Ⓤ
+強(+0.687±0.3)"><img class="pb-img" data-src="popn/banners/05d1317fee29.png" alt="ホーンテッド★メイドランチ Ⓤ" loading="lazy"><span class="pb-fallback">メイドメタル Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="謀叛トランス(EX)
+NOBUNAGA
+強(+0.676±0.3)"><img class="pb-img" data-src="popn/banners/47c16d9869aa.png" alt="NOBUNAGA" loading="lazy"><span class="pb-fallback">謀叛トランス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="わんわんコアREMIX(EX)
+ポチコの幸せな日常 (狂犬U`x´UばうわうHARDCORE Remix)
+強(+0.676±0.4)"><img class="pb-img" data-src="popn/banners/b98536ded04a.png" alt="ポチコの幸せな日常 (狂犬U`x´UばうわうHARDCORE Remix)" loading="lazy"><span class="pb-fallback">わんわんコアREMIX(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ナイトメアメタル(EX)
+背徳と邪悪のエピタフ
+強(+0.635±0.6)"><img class="pb-img" data-src="popn/banners/99724769fffc.png" alt="背徳と邪悪のエピタフ" loading="lazy"><span class="pb-fallback">ナイトメアメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ライフストリーム(EX)
+SOLID STATE SQUAD -RISEN RELIC REMIX-
+強(+0.605±0.4)"><img class="pb-img" data-src="popn/banners/1b1d440ba47b.png" alt="SOLID STATE SQUAD -RISEN RELIC REMIX-" loading="lazy"><span class="pb-fallback">ライフストリーム(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="パンダフュージョン(EX)
+遊戯大熊猫
+強(+0.589±0.4)"><img class="pb-img" data-src="popn/banners/07d39465f2e7.png" alt="遊戯大熊猫" loading="lazy"><span class="pb-fallback">パンダフュージョン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ドラムンコアダスト2 Ⓤ (EX)
+ラピストリアの約束 Ⓤ
+強(+0.583±0.5)"><img class="pb-img" data-src="popn/banners/fbf687ec11f2.png" alt="ラピストリアの約束 Ⓤ" loading="lazy"><span class="pb-fallback">ドラムンコアダスト2 Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="カーホップベース(EX)
+Yum Yum OYACHU
+強(+0.576±0.4)"><img class="pb-img" data-src="popn/banners/92b015a76870.png" alt="Yum Yum OYACHU" loading="lazy"><span class="pb-fallback">カーホップベース(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="スレイヤーメタル(EX)
+Dragon Blade -The Arrange-
+強(+0.575±0.5)"><img class="pb-img" data-src="popn/banners/58d54a7f901b.png" alt="Dragon Blade -The Arrange-" loading="lazy"><span class="pb-fallback">スレイヤーメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="レイヴステップ(EX)
+Globe Glitter
+強(+0.573±0.4)"><img class="pb-img" data-src="popn/banners/92ea3c0f69a4.png" alt="Globe Glitter" loading="lazy"><span class="pb-fallback">レイヴステップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="敬老パンク(EX)
+進め！爺ちゃん！
+強(+0.572±0.5)"><img class="pb-img" data-src="popn/banners/1b9b8502705c.png" alt="進め！爺ちゃん！" loading="lazy"><span class="pb-fallback">敬老パンク(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ケルティックヴァース(EX)
+朔望
+強(+0.549±0.4)"><img class="pb-img" data-src="popn/banners/b23ed809c595.png" alt="朔望" loading="lazy"><span class="pb-fallback">ケルティックヴァース(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ハードアートコア(EX)
+Grand Chariot
+強(+0.543±0.4)"><img class="pb-img" data-src="popn/banners/68f5b7a0f6e0.png" alt="Grand Chariot" loading="lazy"><span class="pb-fallback">ハードアートコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ボルテッシモ(EX)
+voltississimo
+強(+0.533±0.4)"><img class="pb-img" data-src="popn/banners/59708421e7aa.png" alt="voltississimo" loading="lazy"><span class="pb-fallback">ボルテッシモ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="理系ポップ Ⓤ (EX)
+恋はどう？モロ◎波動OK☆方程式！！ Ⓤ
+強(+0.523±0.5)"><img class="pb-img" data-src="popn/banners/9a079a7fef07.png" alt="恋はどう？モロ◎波動OK☆方程式！！ Ⓤ" loading="lazy"><span class="pb-fallback">理系ポップ Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ハムパラドックス(EX)
+Smintheus
+強(+0.522±0.4)"><img class="pb-img" data-src="popn/banners/630a60c1557a.png" alt="Smintheus" loading="lazy"><span class="pb-fallback">ハムパラドックス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アンサラー(EX)
+Fragarach
+強(+0.511±0.4)"><img class="pb-img" data-src="popn/banners/6be34ad697c4.png" alt="Fragarach" loading="lazy"><span class="pb-fallback">アンサラー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="PSGブレイクコア(EX)
+CHIP&#x27;N RIDDIM
+強(+0.503±0.4)"><img class="pb-img" data-src="popn/banners/7e5f55a6093e.png" alt="CHIP&#x27;N RIDDIM" loading="lazy"><span class="pb-fallback">PSGブレイクコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ワンダークエスト(EX)
+Chronoxia
+強(+0.480±0.4)"><img class="pb-img" data-src="popn/banners/847ec83096b2.png" alt="Chronoxia" loading="lazy"><span class="pb-fallback">ワンダークエスト(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="サディスティックブレイクコア(EX)
+灰の羽搏
+強(+0.478±0.4)"><img class="pb-img" data-src="popn/banners/2c68b26e50e1.png" alt="灰の羽搏" loading="lazy"><span class="pb-fallback">サディスティックブレイクコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="バグステップ(EX)
+蟲の棲む処
+強(+0.472±0.4)"><img class="pb-img" data-src="popn/banners/05d17d0cf99f.png" alt="蟲の棲む処" loading="lazy"><span class="pb-fallback">バグステップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="スラッシュメタル(EX)
+The Metalist
+強(+0.463±0.4)"><img class="pb-img" data-src="popn/banners/e1e0cafa40c9.png" alt="The Metalist" loading="lazy"><span class="pb-fallback">スラッシュメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="サイバーフラメンコ(EX)
+hora de verdad
+強(+0.460±0.4)"><img class="pb-img" data-src="popn/banners/50bc7f0474b8.png" alt="hora de verdad" loading="lazy"><span class="pb-fallback">サイバーフラメンコ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ジェネシスプログレッシブ(EX)
+SYMPHONY FROM ZERO
+強(+0.444±0.5)"><img class="pb-img" data-src="popn/banners/0d3a6122c63f.png" alt="SYMPHONY FROM ZERO" loading="lazy"><span class="pb-fallback">ジェネシスプログレッシブ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ドラムンフライ(EX)
+テンプラ揚三
+強(+0.437±0.6)"><img class="pb-img" data-src="popn/banners/2a1c3ba28170.png" alt="テンプラ揚三" loading="lazy"><span class="pb-fallback">ドラムンフライ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell many-notes" title="ラボテクノ Ⓤ (EX)
+左脳スパーク Ⓤ
+強(+0.432±0.6)"><img class="pb-img" data-src="popn/banners/36fcb80bb921.png" alt="左脳スパーク Ⓤ" loading="lazy"><span class="pb-fallback">ラボテクノ Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="DDR(EX)
+DDR MEGAMIX
+強(+0.424±0.7)"><img class="pb-img" data-src="popn/banners/130b75bdf32a.png" alt="DDR MEGAMIX" loading="lazy"><span class="pb-fallback">DDR(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="バイナリーpf Ⓤ (EX)
+零と弌の鍵の唄 Ⓤ
+強(+0.412±0.4)"><img class="pb-img" data-src="popn/banners/1fdc32b8268a.png" alt="零と弌の鍵の唄 Ⓤ" loading="lazy"><span class="pb-fallback">バイナリーpf Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ダークナイト(EX)
+その闇を薙いで
+強(+0.411±0.5)"><img class="pb-img" data-src="popn/banners/823158041439.png" alt="その闇を薙いで" loading="lazy"><span class="pb-fallback">ダークナイト(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">중상<span class="pb-count">33</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ゴシックナイトメア(EX)
+ZADAMGA
+中(+0.392±0.4)"><img class="pb-img" data-src="popn/banners/6b41505ad1c3.png" alt="ZADAMGA" loading="lazy"><span class="pb-fallback">ゴシックナイトメア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ハードルネッサンス3(EX)
+JOMANDA
+中(+0.379±0.5)"><img class="pb-img" data-src="popn/banners/426f601d366d.png" alt="JOMANDA" loading="lazy"><span class="pb-fallback">ハードルネッサンス3(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ノスタルジア Ⓤ (EX)
+nostos Ⓤ
+中(+0.377±0.5)"><img class="pb-img" data-src="popn/banners/9a5dc0bce497.png" alt="nostos Ⓤ" loading="lazy"><span class="pb-fallback">ノスタルジア Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="フリージングコア(EX)
+Zt!ri△
+中(+0.369±0.4)"><img class="pb-img" data-src="popn/banners/1314587ed615.png" alt="Zt!ri△" loading="lazy"><span class="pb-fallback">フリージングコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="オールドスタイルゲームミュージック(EX)
+リリーゼと炎龍レーヴァテイン
+中(+0.347±0.5)"><img class="pb-img" data-src="popn/banners/8725f051ff36.png" alt="リリーゼと炎龍レーヴァテイン" loading="lazy"><span class="pb-fallback">オールドスタイルゲームミュージック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ピアノコンテンポラリー(EX)
+Macuilxochitl
+中(+0.341±0.4)"><img class="pb-img" data-src="popn/banners/088490f64245.png" alt="Macuilxochitl" loading="lazy"><span class="pb-fallback">ピアノコンテンポラリー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ヴァイオリンプログレッシブ Ⓤ (EX)
+ポルターガイスト Ⓤ
+中(+0.310±0.5)"><img class="pb-img" data-src="popn/banners/36c0e12bc536.png" alt="ポルターガイスト Ⓤ" loading="lazy"><span class="pb-fallback">ヴァイオリンプログレッシブ Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アストラルクワイア(EX)
+Raison d&#x27;être～交差する宿命～
+中(+0.308±0.5)"><img class="pb-img" data-src="popn/banners/3337081aff26.png" alt="Raison d&#x27;être～交差する宿命～" loading="lazy"><span class="pb-fallback">アストラルクワイア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="マグナムユーロ(EX)
+BOMBER!BOMBER!BABY!
+中(+0.304±0.4)"><img class="pb-img" data-src="popn/banners/c404642cda8d.png" alt="BOMBER!BOMBER!BABY!" loading="lazy"><span class="pb-fallback">マグナムユーロ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ラジカルクラブジャズ(EX)
+Jazz is Rad
+中(+0.299±0.5)"><img class="pb-img" data-src="popn/banners/aadaa44dd430.png" alt="Jazz is Rad" loading="lazy"><span class="pb-fallback">ラジカルクラブジャズ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ヒップロック7(EX)
+令和の国
+中(+0.291±0.5)"><img class="pb-img" data-src="popn/banners/94e77208cb20.png" alt="令和の国" loading="lazy"><span class="pb-fallback">ヒップロック7(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ドリームチャンプル2(EX)
+Alia Dimensiva
+中(+0.287±0.5)"><img class="pb-img" data-src="popn/banners/58aec0bba9d6.png" alt="Alia Dimensiva" loading="lazy"><span class="pb-fallback">ドリームチャンプル2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ブロークンサンバブレイク(EX)
+灼熱Beach Side Bunny
+中(+0.285±0.4)"><img class="pb-img" data-src="popn/banners/aa7b54ce1cf1.png" alt="灼熱Beach Side Bunny" loading="lazy"><span class="pb-fallback">ブロークンサンバブレイク(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="スパイラルステアーズ(EX)
+BabeL ～Grand Story～
+中(+0.273±0.4)"><img class="pb-img" data-src="popn/banners/2b069286a31f.png" alt="BabeL ～Grand Story～" loading="lazy"><span class="pb-fallback">スパイラルステアーズ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="揚げ揚げメタル(EX)
+天ぷらイントロドン！！
+中(+0.273±0.6)"><img class="pb-img" data-src="popn/banners/15b183fd5ed6.png" alt="天ぷらイントロドン！！" loading="lazy"><span class="pb-fallback">揚げ揚げメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="サミダレ(EX)
+霖が哭く
+中(+0.269±0.4)"><img class="pb-img" data-src="popn/banners/b986f6eb00ca.png" alt="霖が哭く" loading="lazy"><span class="pb-fallback">サミダレ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="フィーバーロボ(EX)
+踊るフィーバーロボ
+中(+0.262±0.4)"><img class="pb-img" data-src="popn/banners/a206aec074db.png" alt="踊るフィーバーロボ" loading="lazy"><span class="pb-fallback">フィーバーロボ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ケルティックトランスステップ(EX)
+Dawn Saga
+中(+0.246±0.4)"><img class="pb-img" data-src="popn/banners/611a60bbfc44.png" alt="Dawn Saga" loading="lazy"><span class="pb-fallback">ケルティックトランスステップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ポストルネッサンス(EX)
+少年A
+中(+0.235±0.5)"><img class="pb-img" data-src="popn/banners/67e6034523fe.png" alt="少年A" loading="lazy"><span class="pb-fallback">ポストルネッサンス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ガムランガバ(EX)
+Gabbalungang
+中(+0.233±0.6)"><img class="pb-img" data-src="popn/banners/ac95152193e1.png" alt="Gabbalungang" loading="lazy"><span class="pb-fallback">ガムランガバ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ギャラクティックマーチ(EX)
+MADSPEED狂信道
+中(+0.226±0.5)"><img class="pb-img" data-src="popn/banners/9910ecc67530.png" alt="MADSPEED狂信道" loading="lazy"><span class="pb-fallback">ギャラクティックマーチ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="デンパズルビート(EX)
+ちくたく²ちく²ぱ
+中(+0.222±0.6)"><img class="pb-img" data-src="popn/banners/61eaacaed082.png" alt="ちくたく²ちく²ぱ" loading="lazy"><span class="pb-fallback">デンパズルビート(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ヒップロック8(EX)
+狼弦暴威
+中(+0.221±0.4)"><img class="pb-img" data-src="popn/banners/d3d8ba793d57.png" alt="狼弦暴威" loading="lazy"><span class="pb-fallback">ヒップロック8(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ファンタジートイポップ(EX)
+魔法のかくれんぼ
+中(+0.206±0.5)"><img class="pb-img" data-src="popn/banners/fc4690f00147.png" alt="魔法のかくれんぼ" loading="lazy"><span class="pb-fallback">ファンタジートイポップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="金縛りの逢を(EX)
+金縛りの逢を
+中(+0.204±0.4)"><img class="pb-img" data-src="popn/banners/9ace727544e0.png" alt="金縛りの逢を" loading="lazy"><span class="pb-fallback">金縛りの逢を(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="パーガトリーフュージョン(EX)
+煉獄事変
+中(+0.196±0.4)"><img class="pb-img" data-src="popn/banners/4699d2578dda.png" alt="煉獄事変" loading="lazy"><span class="pb-fallback">パーガトリーフュージョン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ノマディックネイション(EX)
+カラルの月
+中(+0.186±0.4)"><img class="pb-img" data-src="popn/banners/2ab691bc86eb.png" alt="カラルの月" loading="lazy"><span class="pb-fallback">ノマディックネイション(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アルパカトロニカ(EX)
+Life is beautiful
+中(+0.170±0.5)"><img class="pb-img" data-src="popn/banners/e7c082630396.png" alt="Life is beautiful" loading="lazy"><span class="pb-fallback">アルパカトロニカ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="シンフォニックメタルop.2(EX)
+Sanctum Crusade
+中(+0.167±0.5)"><img class="pb-img" data-src="popn/banners/32158d5fbc05.png" alt="Sanctum Crusade" loading="lazy"><span class="pb-fallback">シンフォニックメタルop.2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ハードPf(EX)
+fffff
+中(+0.157±0.4)"><img class="pb-img" data-src="popn/banners/c441f164b128.png" alt="fffff" loading="lazy"><span class="pb-fallback">ハードPf(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="戦乙女ロック Ⓤ (EX)
+乙女繚乱 舞い咲き誇れ Ⓤ
+中(+0.151±0.5)"><img class="pb-img" data-src="popn/banners/d20722b33a62.png" alt="乙女繚乱 舞い咲き誇れ Ⓤ" loading="lazy"><span class="pb-fallback">戦乙女ロック Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="イニティウム(EX)
+KETER
+中(+0.148±0.5)"><img class="pb-img" data-src="popn/banners/fdcc37a2cbb0.png" alt="KETER" loading="lazy"><span class="pb-fallback">イニティウム(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ドリームチャンプル(EX)
+Dimensiva Vulnus
+中(+0.138±0.5)"><img class="pb-img" data-src="popn/banners/6e1ac7a5b07a.png" alt="Dimensiva Vulnus" loading="lazy"><span class="pb-fallback">ドリームチャンプル(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">중<span class="pb-count">27</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アラビアンハードダンス(EX)
+High &amp; Low
+中(+0.127±0.5)"><img class="pb-img" data-src="popn/banners/66e4dabc1110.png" alt="High &amp; Low" loading="lazy"><span class="pb-fallback">アラビアンハードダンス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="スイーツプログレメタル(EX)
+ちくわパフェだよ☆CKP (Yvya Remix)
+中(+0.121±0.5)"><img class="pb-img" data-src="popn/banners/022f9b6b781b.png" alt="ちくわパフェだよ☆CKP (Yvya Remix)" loading="lazy"><span class="pb-fallback">スイーツプログレメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ジャックポット(EX)
+Hold the Pickles!!
+中(+0.119±0.4)"><img class="pb-img" data-src="popn/banners/79b3e32de219.png" alt="Hold the Pickles!!" loading="lazy"><span class="pb-fallback">ジャックポット(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="クラシック4(H)
+Concertare
+中(+0.114±0.6)"><img class="pb-img" data-src="popn/banners/6a69e9d377cf.png" alt="Concertare" loading="lazy"><span class="pb-fallback">クラシック4(H)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="カオティックテンポ(EX)
+混乱少女♥そふらんちゃん!!
+中(+0.103±0.5)"><img class="pb-img" data-src="popn/banners/d243f43fe1a4.png" alt="混乱少女♥そふらんちゃん!!" loading="lazy"><span class="pb-fallback">カオティックテンポ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ハイパーデジメタル(EX)
+FUZIN RIZIN
+中(+0.094±0.4)"><img class="pb-img" data-src="popn/banners/53d9717291df.png" alt="FUZIN RIZIN" loading="lazy"><span class="pb-fallback">ハイパーデジメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ノマディックネイション2(EX)
+Esperanza
+中(+0.074±0.4)"><img class="pb-img" data-src="popn/banners/c17f87dbd823.png" alt="Esperanza" loading="lazy"><span class="pb-fallback">ノマディックネイション2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ミュージックゲームズハードコア(EX)
+Trill auf G
+中(+0.069±0.6)"><img class="pb-img" data-src="popn/banners/0138b490f691.png" alt="Trill auf G" loading="lazy"><span class="pb-fallback">ミュージックゲームズハードコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="プログレッシブ(EX)
+Concertino In Blue
+中(+0.063±0.5)"><img class="pb-img" data-src="popn/banners/0129074b1d83.png" alt="Concertino In Blue" loading="lazy"><span class="pb-fallback">プログレッシブ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_j.png" alt="medal j"></span><div class="pb-cell" title="MEGALOVANIA(EX)
+MEGALOVANIA
+中(+0.056±0.4)"><img class="pb-img" data-src="popn/banners/bbc11d9719fc.png" alt="MEGALOVANIA" loading="lazy"><span class="pb-fallback">MEGALOVANIA(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="カラープログレッシブ -灰-(EX)
+Gray clouds
+中(+0.050±0.4)"><img class="pb-img" data-src="popn/banners/70b0bb8c1f64.png" alt="Gray clouds" loading="lazy"><span class="pb-fallback">カラープログレッシブ -灰-(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ワラベステップ(EX)
+コドモライブ
+中(+0.038±0.6)"><img class="pb-img" data-src="popn/banners/28329f1f5a8c.png" alt="コドモライブ" loading="lazy"><span class="pb-fallback">ワラベステップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ハッピーノエル(EX)
+good night , mommy
+中(+0.031±0.4)"><img class="pb-img" data-src="popn/banners/87603c6fec8b.png" alt="good night , mommy" loading="lazy"><span class="pb-fallback">ハッピーノエル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ハードPf+(EX)
+fffff op.2
+中(+0.027±0.5)"><img class="pb-img" data-src="popn/banners/6c507a75bbd0.png" alt="fffff op.2" loading="lazy"><span class="pb-fallback">ハードPf+(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_i.png" alt="medal i"></span><div class="pb-cell many-notes" title="ギャラクティックシンフォニー Ⓤ (EX)
+革命パッショネイト Ⓤ
+中(+0.000±0.6)"><img class="pb-img" data-src="popn/banners/98b126dbe3d9.png" alt="革命パッショネイト Ⓤ" loading="lazy"><span class="pb-fallback">ギャラクティックシンフォニー Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="パーティーフュージョン(EX)
+あまるがむ
+中(-0.025±0.4)"><img class="pb-img" data-src="popn/banners/b4c54d788240.png" alt="あまるがむ" loading="lazy"><span class="pb-fallback">パーティーフュージョン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ベジグレッシブ(EX)
+Primitive Whimsical Chopped Salad
+中(-0.036±0.5)"><img class="pb-img" data-src="popn/banners/1a85bccd6ed4.png" alt="Primitive Whimsical Chopped Salad" loading="lazy"><span class="pb-fallback">ベジグレッシブ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="グロッソラリア(EX)
+万物快楽理論
+中(-0.042±0.5)"><img class="pb-img" data-src="popn/banners/558fcb327586.png" alt="万物快楽理論" loading="lazy"><span class="pb-fallback">グロッソラリア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="呪エモ??(EX)
+ミサコの告白(みーつけたっ♥)
+中(-0.057±0.6)"><img class="pb-img" data-src="popn/banners/ca0ca95740d8.png" alt="ミサコの告白(みーつけたっ♥)" loading="lazy"><span class="pb-fallback">呪エモ??(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ドラムンベース(EX)
+encounter
+中(-0.063±0.5)"><img class="pb-img" data-src="popn/banners/434a1a103dbd.png" alt="encounter" loading="lazy"><span class="pb-fallback">ドラムンベース(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="アートコア(EX)
+Valanga
+中(-0.070±0.3)"><img class="pb-img" data-src="popn/banners/0c8b0f496831.png" alt="Valanga" loading="lazy"><span class="pb-fallback">アートコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="テクノ(EX)
+GOLDEN CROSS
+中(-0.073±0.5)"><img class="pb-img" data-src="popn/banners/f1e116aca28e.png" alt="GOLDEN CROSS" loading="lazy"><span class="pb-fallback">テクノ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="Battle Against a True Hero/本物のヒーローとの戦い(EX)
+Battle Against a True Hero/本物のヒーローとの戦い
+中(-0.080±0.3)"><img class="pb-img" data-src="popn/banners/ac470a68f9d6.png" alt="Battle Against a True Hero/本物のヒーローとの戦い" loading="lazy"><span class="pb-fallback">Battle Against a True Hero/本物のヒーローとの戦い(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="レイニーアートコア(EX)
+翠雨の祷
+中(-0.085±0.5)"><img class="pb-img" data-src="popn/banners/a0dcaa39bc90.png" alt="翠雨の祷" loading="lazy"><span class="pb-fallback">レイニーアートコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="デスレゲエ(EX)
+夜間行
+中(-0.086±0.6)"><img class="pb-img" data-src="popn/banners/eff280994324.png" alt="夜間行" loading="lazy"><span class="pb-fallback">デスレゲエ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="チャイニーズラッシュ(EX)
+満漢全席火花ノ舞
+中(-0.091±0.5)"><img class="pb-img" data-src="popn/banners/ef6e20dc6db0.png" alt="満漢全席火花ノ舞" loading="lazy"><span class="pb-fallback">チャイニーズラッシュ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="IDM(EX)
+ZETA～素数の世界と超越者～
+中(-0.122±0.4)"><img class="pb-img" data-src="popn/banners/518297d9c257.png" alt="ZETA～素数の世界と超越者～" loading="lazy"><span class="pb-fallback">IDM(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">중하<span class="pb-count">36</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ポルカ2020(EX)
+POLꞰAMAИIA
+中(-0.146±0.4)"><img class="pb-img" data-src="popn/banners/bb7085eb88b1.png" alt="POLꞰAMAИIA" loading="lazy"><span class="pb-fallback">ポルカ2020(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="デジタルサイバーロック(EX)
+ONYX
+中(-0.157±0.6)"><img class="pb-img" data-src="popn/banners/94a0e44e4fd2.png" alt="ONYX" loading="lazy"><span class="pb-fallback">デジタルサイバーロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ティーラプソディ Ⓤ (EX)
+Russian Caravan Rhapsody Ⓤ
+中(-0.163±0.5)"><img class="pb-img" data-src="popn/banners/b26160d287f0.png" alt="Russian Caravan Rhapsody Ⓤ" loading="lazy"><span class="pb-fallback">ティーラプソディ Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="人妖絵巻3(EX)
+人妖絵巻其の三「鴉天狗」～ 鞍馬のHAYATE ～
+中(-0.169±0.5)"><img class="pb-img" data-src="popn/banners/9f4101bf2bd6.png" alt="人妖絵巻其の三「鴉天狗」～ 鞍馬のHAYATE ～" loading="lazy"><span class="pb-fallback">人妖絵巻3(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ソニックパンク(EX)
+Funky sonic World
+中(-0.175±0.5)"><img class="pb-img" data-src="popn/banners/ada0a278ecb9.png" alt="Funky sonic World" loading="lazy"><span class="pb-fallback">ソニックパンク(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="レプリカントコア(EX)
+Idola
+中(-0.178±0.5)"><img class="pb-img" data-src="popn/banners/1b1b892411c2.png" alt="Idola" loading="lazy"><span class="pb-fallback">レプリカントコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ドリームゲイザー Ⓤ (EX)
+Little prayer Ⓤ
+中(-0.197±0.4)"><img class="pb-img" data-src="popn/banners/235f5d9a4320.png" alt="Little prayer Ⓤ" loading="lazy"><span class="pb-fallback">ドリームゲイザー Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="レゾン(EX)
+ただ、それだけの理由で
+中(-0.200±0.5)"><img class="pb-img" data-src="popn/banners/4d53335f45ae.png" alt="ただ、それだけの理由で" loading="lazy"><span class="pb-fallback">レゾン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ラメント(EX)
+雫
+中(-0.203±0.5)"><img class="pb-img" data-src="popn/banners/21bb930db87b.png" alt="雫" loading="lazy"><span class="pb-fallback">ラメント(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="バガボンド(EX)
+流離
+中(-0.204±0.4)"><img class="pb-img" data-src="popn/banners/90f27867fda9.png" alt="流離" loading="lazy"><span class="pb-fallback">バガボンド(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="インサニティ(EX)
+Dracophobia
+中(-0.207±0.5)"><img class="pb-img" data-src="popn/banners/8e55703fd17b.png" alt="Dracophobia" loading="lazy"><span class="pb-fallback">インサニティ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ヒップロック6(EX)
+火風陸空
+中(-0.216±0.5)"><img class="pb-img" data-src="popn/banners/e71f67c3b21d.png" alt="火風陸空" loading="lazy"><span class="pb-fallback">ヒップロック6(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="超進化系原始的伝統音楽(EX)
+現代のヘイヨエ祭り
+中(-0.226±0.5)"><img class="pb-img" data-src="popn/banners/b1256b6fc36c.png" alt="現代のヘイヨエ祭り" loading="lazy"><span class="pb-fallback">超進化系原始的伝統音楽(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="IIDXサウンド(EX)
+DUAL STRIKER
+中(-0.235±0.5)"><img class="pb-img" data-src="popn/banners/ca940f6e2c8a.png" alt="DUAL STRIKER" loading="lazy"><span class="pb-fallback">IIDXサウンド(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ソーサリーメタル(EX)
+Hexer
+中(-0.238±0.5)"><img class="pb-img" data-src="popn/banners/f5242fe8a3c3.png" alt="Hexer" loading="lazy"><span class="pb-fallback">ソーサリーメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="トランスコア Ⓤ (EX)
+FLOWER Ⓤ
+中(-0.244±0.5)"><img class="pb-img" data-src="popn/banners/b7b4acdbdcce.png" alt="FLOWER Ⓤ" loading="lazy"><span class="pb-fallback">トランスコア Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="マスロック(EX)
+Mirage Age
+中(-0.245±0.4)"><img class="pb-img" data-src="popn/banners/7d117a74fb8e.png" alt="Mirage Age" loading="lazy"><span class="pb-fallback">マスロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="オンセン◎ヒーロー(EX)
+スーパー戦湯ババンバーン
+中(-0.255±0.5)"><img class="pb-img" data-src="popn/banners/319c3e8dd601.png" alt="スーパー戦湯ババンバーン" loading="lazy"><span class="pb-fallback">オンセン◎ヒーロー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ファンタジックトイパレード(EX)
+カラフルトイズ・ワンダーランド
+中(-0.257±0.5)"><img class="pb-img" data-src="popn/banners/f6652f02517e.png" alt="カラフルトイズ・ワンダーランド" loading="lazy"><span class="pb-fallback">ファンタジックトイパレード(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="たまごのことがよくわかる(EX)
+たまごの物理科学的 及び調理特性に関しての調査、そしてその考察
+中(-0.262±0.6)"><img class="pb-img" data-src="popn/banners/69bb4b21ef1d.png" alt="たまごの物理科学的 及び調理特性に関しての調査、そしてその考察" loading="lazy"><span class="pb-fallback">たまごのことがよくわかる(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="コンテンポラリーネイション8(EX)
+祭ノ痕、君ヲ憶フ。
+中(-0.266±0.5)"><img class="pb-img" data-src="popn/banners/481ff1285dae.png" alt="祭ノ痕、君ヲ憶フ。" loading="lazy"><span class="pb-fallback">コンテンポラリーネイション8(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="オリエンタルミソロジー(EX)
+蛇神
+中(-0.273±0.5)"><img class="pb-img" data-src="popn/banners/9b95afe34758.png" alt="蛇神" loading="lazy"><span class="pb-fallback">オリエンタルミソロジー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="陣旗プログレッシブ(EX)
+風林火山
+中(-0.281±0.5)"><img class="pb-img" data-src="popn/banners/42a2a8837b55.png" alt="風林火山" loading="lazy"><span class="pb-fallback">陣旗プログレッシブ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ドミナントフルオン(EX)
+Majestaria
+中(-0.285±0.5)"><img class="pb-img" data-src="popn/banners/481ddd8f465d.png" alt="Majestaria" loading="lazy"><span class="pb-fallback">ドミナントフルオン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="メロン(EX)
+cucumis melo
+中(-0.286±0.5)"><img class="pb-img" data-src="popn/banners/734ffa99cff7.png" alt="cucumis melo" loading="lazy"><span class="pb-fallback">メロン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="クロスオーバーオーケストラ(EX)
+saQrifice
+中(-0.297±0.5)"><img class="pb-img" data-src="popn/banners/b39bc7c690bf.png" alt="saQrifice" loading="lazy"><span class="pb-fallback">クロスオーバーオーケストラ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ポップンポップ3(EX)
+Knockin&#x27; on Red Button
+中(-0.306±0.5)"><img class="pb-img" data-src="popn/banners/fb1faf988f00.png" alt="Knockin&#x27; on Red Button" loading="lazy"><span class="pb-fallback">ポップンポップ3(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="クラシック10(EX)
+Doll&#x27;s sight
+中(-0.309±0.5)"><img class="pb-img" data-src="popn/banners/3dbed128fa51.png" alt="Doll&#x27;s sight" loading="lazy"><span class="pb-fallback">クラシック10(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ビーストメタル(EX)
+野獣ワイルド
+中(-0.320±0.5)"><img class="pb-img" data-src="popn/banners/e15ffc487b7c.png" alt="野獣ワイルド" loading="lazy"><span class="pb-fallback">ビーストメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="亜空間ジャズ(EX)
+Ergosphere
+中(-0.327±0.4)"><img class="pb-img" data-src="popn/banners/a082f48d9940.png" alt="Ergosphere" loading="lazy"><span class="pb-fallback">亜空間ジャズ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="おしゃまスウィング Ⓤ (EX)
+なまいきプリンセス Ⓤ
+中(-0.350±0.5)"><img class="pb-img" data-src="popn/banners/9f5765d98d0a.png" alt="なまいきプリンセス Ⓤ" loading="lazy"><span class="pb-fallback">おしゃまスウィング Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="モダンパンク(EX)
+夢について TYPE C
+中(-0.355±0.4)"><img class="pb-img" data-src="popn/banners/2eae5649cb12.png" alt="夢について TYPE C" loading="lazy"><span class="pb-fallback">モダンパンク(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ベルセルクハードコア(EX)
+Warriors Aboot
+中(-0.355±0.5)"><img class="pb-img" data-src="popn/banners/dcac68e89514.png" alt="Warriors Aboot" loading="lazy"><span class="pb-fallback">ベルセルクハードコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ベースボールヒロイン(EX)
+轟け！恋のビーンボール！！
+中(-0.365±0.5)"><img class="pb-img" data-src="popn/banners/a89bae58d01d.png" alt="轟け！恋のビーンボール！！" loading="lazy"><span class="pb-fallback">ベースボールヒロイン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="トランスコア BAND(EX)
+Flower-Band ver.-
+中(-0.376±0.4)"><img class="pb-img" data-src="popn/banners/d1d39b9f02f2.png" alt="Flower-Band ver.-" loading="lazy"><span class="pb-fallback">トランスコア BAND(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="テンペスタ(EX)
+La fame di Adria
+中(-0.383±0.4)"><img class="pb-img" data-src="popn/banners/c1bf200c7d6a.png" alt="La fame di Adria" loading="lazy"><span class="pb-fallback">テンペスタ(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">하<span class="pb-count">16</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="スピリチュアルコア(EX)
+輪廻の鴉
+弱(-0.406±0.5)"><img class="pb-img" data-src="popn/banners/d4592bdb99bd.png" alt="輪廻の鴉" loading="lazy"><span class="pb-fallback">スピリチュアルコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="スムースコンテンポラリー(EX)
+Indigo Nocturne
+弱(-0.406±0.4)"><img class="pb-img" data-src="popn/banners/230f9ef1a791.png" alt="Indigo Nocturne" loading="lazy"><span class="pb-fallback">スムースコンテンポラリー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="タイムスパイラル(EX)
+少女と時の花
+弱(-0.416±0.5)"><img class="pb-img" data-src="popn/banners/343c7b7fc887.png" alt="少女と時の花" loading="lazy"><span class="pb-fallback">タイムスパイラル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="エピックプログレ(EX)
+量子の海のリントヴルム
+弱(-0.438±0.5)"><img class="pb-img" data-src="popn/banners/88cebee18842.png" alt="量子の海のリントヴルム" loading="lazy"><span class="pb-fallback">エピックプログレ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="トラウマパンク(EX)
+大釈迦
+弱(-0.455±0.5)"><img class="pb-img" data-src="popn/banners/fc5605fc7483.png" alt="大釈迦" loading="lazy"><span class="pb-fallback">トラウマパンク(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="オービタリックアニバーサリー(EX)
+ANNIVERSARY ∴∵∴ ←↓↑→
+弱(-0.468±0.4)"><img class="pb-img" data-src="popn/banners/9d7be92a7538.png" alt="ANNIVERSARY ∴∵∴ ←↓↑→" loading="lazy"><span class="pb-fallback">オービタリックアニバーサリー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="カグランジ(EX)
+生きてこそ～特別版～
+弱(-0.497±0.5)"><img class="pb-img" data-src="popn/banners/8c51709e028a.png" alt="生きてこそ～特別版～" loading="lazy"><span class="pb-fallback">カグランジ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="スターリートランス2(EX)
+Northern Cross
+弱(-0.509±0.4)"><img class="pb-img" data-src="popn/banners/5739469df0d3.png" alt="Northern Cross" loading="lazy"><span class="pb-fallback">スターリートランス2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アジアンメタル(EX)
+霊魂爆砕 -SOUL EXPLOSION-
+弱(-0.573±0.5)"><img class="pb-img" data-src="popn/banners/ab8935e4bf6b.png" alt="霊魂爆砕 -SOUL EXPLOSION-" loading="lazy"><span class="pb-fallback">アジアンメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="テンペストコア(EX)
+TYPHØN
+弱(-0.607±0.4)"><img class="pb-img" data-src="popn/banners/fd37f9c8d31a.png" alt="TYPHØN" loading="lazy"><span class="pb-fallback">テンペストコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="レトロスペクティブエピックミュージック(EX)
+龍王の霊廟(Mausoleum Of The Primal Dragon)
+弱(-0.647±0.5)"><img class="pb-img" data-src="popn/banners/2b7e0062f517.png" alt="龍王の霊廟(Mausoleum Of The Primal Dragon)" loading="lazy"><span class="pb-fallback">レトロスペクティブエピックミュージック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="初音ミクの消失(EX)
+初音ミクの消失
+弱(-0.655±0.5)"><img class="pb-img" data-src="popn/banners/be0add509e6e.png" alt="初音ミクの消失" loading="lazy"><span class="pb-fallback">初音ミクの消失(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ディプレッシヴロック(EX)
+Puberty Dysthymia
+弱(-0.675±0.4)"><img class="pb-img" data-src="popn/banners/12253337ede9.png" alt="Puberty Dysthymia" loading="lazy"><span class="pb-fallback">ディプレッシヴロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ナイトメアカルーセル(EX)
+カーニバルの主題による人形のためのいびつな狂想曲
+弱(-0.680±0.4)"><img class="pb-img" data-src="popn/banners/aaaefb07a238.png" alt="カーニバルの主題による人形のためのいびつな狂想曲" loading="lazy"><span class="pb-fallback">ナイトメアカルーセル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="サーキュラーシンフォニカ(EX)
+夜虹
+弱(-0.682±0.4)"><img class="pb-img" data-src="popn/banners/b41fd81f1430.png" alt="夜虹" loading="lazy"><span class="pb-fallback">サーキュラーシンフォニカ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ガチャメタル(EX)
+OVERDUE DEADEND
+弱(-0.686±0.5)"><img class="pb-img" data-src="popn/banners/3c492e13a0c1.png" alt="OVERDUE DEADEND" loading="lazy"><span class="pb-fallback">ガチャメタル(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">최하<span class="pb-count">13</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="スピードコア(EX)
+MVA
+弱(-0.705±0.4)"><img class="pb-img" data-src="popn/banners/c79886fc79dc.png" alt="MVA" loading="lazy"><span class="pb-fallback">スピードコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="サイファイプログレッシヴ(EX)
+賢聖シリウスの采配
+弱(-0.712±0.4)"><img class="pb-img" data-src="popn/banners/5d723747a176.png" alt="賢聖シリウスの采配" loading="lazy"><span class="pb-fallback">サイファイプログレッシヴ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="スターリートランス(EX)
+Southern Cross
+弱(-0.714±0.3)"><img class="pb-img" data-src="popn/banners/2ab6c09ac42f.png" alt="Southern Cross" loading="lazy"><span class="pb-fallback">スターリートランス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="戦乱絵巻(EX)
+西軍｜｜∴⊂SEKIGAHARA⊃∴｜｜東軍
+弱(-0.743±0.5)"><img class="pb-img" data-src="popn/banners/0e61e86de09d.png" alt="西軍｜｜∴⊂SEKIGAHARA⊃∴｜｜東軍" loading="lazy"><span class="pb-fallback">戦乱絵巻(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ハッピーエモ(EX)
+asteer
+弱(-0.746±0.3)"><img class="pb-img" data-src="popn/banners/317b7d7eb282.png" alt="asteer" loading="lazy"><span class="pb-fallback">ハッピーエモ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ハイドロコア(EX)
+海神
+弱(-0.764±0.3)"><img class="pb-img" data-src="popn/banners/703fb6815046.png" alt="海神" loading="lazy"><span class="pb-fallback">ハイドロコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ヒップロック5(EX)
+一激必翔
+弱(-0.793±0.3)"><img class="pb-img" data-src="popn/banners/5e256c050959.png" alt="一激必翔" loading="lazy"><span class="pb-fallback">ヒップロック5(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エレクトロショック2(EX)
+forever under construction
+弱(-0.816±0.5)"><img class="pb-img" data-src="popn/banners/d4849c2a1a75.png" alt="forever under construction" loading="lazy"><span class="pb-fallback">エレクトロショック2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="J-サイバーデジロック(EX)
+青天ノ霹レキ
+弱(-0.865±0.4)"><img class="pb-img" data-src="popn/banners/1b70e5a2949c.png" alt="青天ノ霹レキ" loading="lazy"><span class="pb-fallback">J-サイバーデジロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="Xハードコア(EX)
+Xジェネの逆襲
+弱(-0.932±0.3)"><img class="pb-img" data-src="popn/banners/7db7babbc5fd.png" alt="Xジェネの逆襲" loading="lazy"><span class="pb-fallback">Xハードコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="エッセンシャリー(EX)
+True Blue
+弱(-0.976±0.3)"><img class="pb-img" data-src="popn/banners/b0e7f1ede4bd.png" alt="True Blue" loading="lazy"><span class="pb-fallback">エッセンシャリー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ヴァルキリーブレイクス2(EX)
+Celsus II
+弱(-0.976±0.3)"><img class="pb-img" data-src="popn/banners/9da73e845634.png" alt="Celsus II" loading="lazy"><span class="pb-fallback">ヴァルキリーブレイクス2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="medal e"></span><div class="pb-cell" title="プログレッシブ(EX)
+The Least 100sec
+弱(-0.988±0.3)"><img class="pb-img" data-src="popn/banners/14be1928ff76.png" alt="The Least 100sec" loading="lazy"><span class="pb-fallback">プログレッシブ(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">최하-<span class="pb-count">2</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ロック(EX)
+閉塞的フレーション
+逆詐称(-1.056±0.3)"><img class="pb-img" data-src="popn/banners/25218eebabea.png" alt="閉塞的フレーション" loading="lazy"><span class="pb-fallback">ロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ネオクラシカル・ヘヴィメタル Ⓤ (EX)
+Aithon Ⓤ
+逆詐称(-1.112±0.2)"><img class="pb-img" data-src="popn/banners/0748acd63482.png" alt="Aithon Ⓤ" loading="lazy"><span class="pb-fallback">ネオクラシカル・ヘヴィメタル Ⓤ (EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">미정<span class="pb-count">3</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エモホップ(EX)
+滲 ever since that moment
+난이도 없음"><img class="pb-img" data-src="popn/banners/0792bf7505f4.png" alt="滲 ever since that moment" loading="lazy"><span class="pb-fallback">エモホップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エレクトリックポンプ(EX)
+Snow Goose
+난이도 없음"><img class="pb-img" data-src="popn/banners/04dc2daafd4f.png" alt="Snow Goose" loading="lazy"><span class="pb-fallback">エレクトリックポンプ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ハートオブアジア(EX)
+Asian Trinity
+난이도 없음"><img class="pb-img" data-src="popn/banners/3491f1d6ef41.png" alt="Asian Trinity" loading="lazy"><span class="pb-fallback">ハートオブアジア(EX)</span></div></div></div></section><script>
+(function(){
+  var panel = document.currentScript.parentNode;
+  var root = /\/history\/[^\/]*$/.test(location.pathname) ? "../" : "";
+  panel.querySelectorAll("img.pb-img").forEach(function(img){
+    var cell = img.parentNode;
+    img.onerror = function(){ cell.classList.add("no-img"); img.remove(); };
+    img.src = root + img.getAttribute("data-src");
+  });
+  panel.querySelectorAll("img.pb-medal").forEach(function(img){
+    img.onerror = function(){ img.remove(); };
+    img.src = root + img.getAttribute("data-src");
+  });
+})();
+</script></div><div id="board-popn-47" class="board-panel popn-board" role="tabpanel"><p class="sub board-stats">pop&#39;n music Lv47 난이도표 &mdash; 246곡 | 배너 246곡 | 표: popn.wiki (2026-12-21) · 배너: RemyWiki</p><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">최상<span class="pb-count">29</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="シューゲイザー(EX)
+chilblain
+強(+0.989±0.4)"><img class="pb-img" data-src="popn/banners/1854f37a0d41.png" alt="chilblain" loading="lazy"><span class="pb-fallback">シューゲイザー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ドラムンコアダスト(EX)
+Mynarco
+強(+0.979±0.4)"><img class="pb-img" data-src="popn/banners/3dcf10c1ba0e.png" alt="Mynarco" loading="lazy"><span class="pb-fallback">ドラムンコアダスト(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="土偶テクノ(EX)
+Dogu Ditty
+強(+0.975±0.4)"><img class="pb-img" data-src="popn/banners/d3bb7733b325.png" alt="Dogu Ditty" loading="lazy"><span class="pb-fallback">土偶テクノ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="コンテンポラリーREMIX(EX)
+嘆きの樹 (BEMANI SYMPHONY Arr.)
+強(+0.975±0.3)"><img class="pb-img" data-src="popn/banners/0bc18eafe9b2.png" alt="嘆きの樹 (BEMANI SYMPHONY Arr.)" loading="lazy"><span class="pb-fallback">コンテンポラリーREMIX(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="おにぎりプログレッシヴ(EX)
+ハラショー！おにぎりサーカス団☆
+強(+0.972±0.3)"><img class="pb-img" data-src="popn/banners/d52e37ddc299.png" alt="ハラショー！おにぎりサーカス団☆" loading="lazy"><span class="pb-fallback">おにぎりプログレッシヴ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="J-ロックΦNEXT(EX)
+Journey
+強(+0.970±0.3)"><img class="pb-img" data-src="popn/banners/e40c092585de.png" alt="Journey" loading="lazy"><span class="pb-fallback">J-ロックΦNEXT(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="medal e"></span><div class="pb-cell many-notes" title="コアロック(EX)
+へんたいトリロジー
+強(+0.957±0.4)"><img class="pb-img" data-src="popn/banners/320c9db306c3.png" alt="へんたいトリロジー" loading="lazy"><span class="pb-fallback">コアロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ツキヌケロック(EX)
+在るが儘に
+強(+0.953±0.4)"><img class="pb-img" data-src="popn/banners/c68924bcd2dd.png" alt="在るが儘に" loading="lazy"><span class="pb-fallback">ツキヌケロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="麻雀格闘メタル(EX)
+天和無双
+強(+0.953±0.3)"><img class="pb-img" data-src="popn/banners/d13e1fd0b3f9.png" alt="天和無双" loading="lazy"><span class="pb-fallback">麻雀格闘メタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アニバーサリー(EX)
+50th Memorial Songs -The BEMANI History-
+強(+0.948±0.4)"><img class="pb-img" data-src="popn/banners/856b923785eb.png" alt="50th Memorial Songs -The BEMANI History-" loading="lazy"><span class="pb-fallback">アニバーサリー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ピアノテック(EX)
+Stories
+強(+0.945±0.3)"><img class="pb-img" data-src="popn/banners/67b5fefd39cf.png" alt="Stories" loading="lazy"><span class="pb-fallback">ピアノテック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="カドルコア(EX)
+murmur twins
+強(+0.944±0.5)"><img class="pb-img" data-src="popn/banners/10d94513c162.png" alt="murmur twins" loading="lazy"><span class="pb-fallback">カドルコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="にゃんこ節(EX)
+猫侍の逆襲
+強(+0.940±0.4)"><img class="pb-img" data-src="popn/banners/dc8582f0885b.png" alt="猫侍の逆襲" loading="lazy"><span class="pb-fallback">にゃんこ節(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ハイパーアクティブヘルコア(EX)
+めうめうぺったんたん！！ (ZAQUVA Remix)
+強(+0.918±0.4)"><img class="pb-img" data-src="popn/banners/d70a25e2046c.png" alt="めうめうぺったんたん！！ (ZAQUVA Remix)" loading="lazy"><span class="pb-fallback">ハイパーアクティブヘルコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ユーロビートREMIX(EX)
+♥LOVE² シュガ→♥ (かめりあ&amp;ななひら&#x27;s Over-Sweet-Dempa ♥LOVE² シュガ→♥な恋愛教室 Remix)
+強(+0.916±0.4)"><img class="pb-img" data-src="popn/banners/f37679ff6a40.png" alt="♥LOVE² シュガ→♥ (かめりあ&amp;ななひら&#x27;s Over-Sweet-Dempa ♥LOVE² シュガ→♥な恋愛教室 Remix)" loading="lazy"><span class="pb-fallback">ユーロビートREMIX(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="スパニッシュバラッドREMIX(EX)
+Dance to Blue (Respect Style)
+強(+0.912±0.4)"><img class="pb-img" data-src="popn/banners/3f793ba1e8e4.png" alt="Dance to Blue (Respect Style)" loading="lazy"><span class="pb-fallback">スパニッシュバラッドREMIX(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="バブリーレイヴ(EX)
+BILLION MONEY BAZOOKA
+強(+0.912±0.3)"><img class="pb-img" data-src="popn/banners/adac2f1ab3b0.png" alt="BILLION MONEY BAZOOKA" loading="lazy"><span class="pb-fallback">バブリーレイヴ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="幻想音樂2(EX)
+Τέλος
+強(+0.875±0.4)"><img class="pb-img" data-src="popn/banners/520944ce22aa.png" alt="Τέλος" loading="lazy"><span class="pb-fallback">幻想音樂2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="トランセンデンタルバリエーション Ⓤ (H)
+virkatoの主題によるperson09風超絶技巧変奏曲 Ⓤ
+強(+0.859±0.4)"><img class="pb-img" data-src="popn/banners/07e31b12a59b.png" alt="virkatoの主題によるperson09風超絶技巧変奏曲 Ⓤ" loading="lazy"><span class="pb-fallback">トランセンデンタルバリエーション Ⓤ (H)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="あさきのコラボロック Ⓤ (EX)
+透明はまだらに世界を告げて Ⓤ
+強(+0.836±0.4)"><img class="pb-img" data-src="popn/banners/00dcb3df72f7.png" alt="透明はまだらに世界を告げて Ⓤ" loading="lazy"><span class="pb-fallback">あさきのコラボロック Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ノスタルジア(EX)
+nostos
+強(+0.797±0.5)"><img class="pb-img" data-src="popn/banners/03755ab887fc.png" alt="nostos" loading="lazy"><span class="pb-fallback">ノスタルジア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="バンギャー(EX)
+A Certified Banger Moment
+強(+0.784±0.3)"><img class="pb-img" data-src="popn/banners/ef21efadd5e5.png" alt="A Certified Banger Moment" loading="lazy"><span class="pb-fallback">バンギャー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="コンテンポラリーネイション7(EX)
+The last of world music
+強(+0.778±0.5)"><img class="pb-img" data-src="popn/banners/6b53bde5a1e7.png" alt="The last of world music" loading="lazy"><span class="pb-fallback">コンテンポラリーネイション7(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ハードダンス(EX)
+Monkey Business
+強(+0.745±0.4)"><img class="pb-img" data-src="popn/banners/6e5926075b07.png" alt="Monkey Business" loading="lazy"><span class="pb-fallback">ハードダンス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エピックノヴァ(EX)
+Vi∀
+強(+0.740±0.4)"><img class="pb-img" data-src="popn/banners/a3f947e564e2.png" alt="Vi∀" loading="lazy"><span class="pb-fallback">エピックノヴァ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="撫子メタル(EX)
+黒髪乱れし修羅となりて～凛 edition～
+強(+0.724±0.5)"><img class="pb-img" data-src="popn/banners/0953baf81f89.png" alt="黒髪乱れし修羅となりて～凛 edition～" loading="lazy"><span class="pb-fallback">撫子メタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="呪エモ?(EX)
+ミサコの日記 (見ちゃダメ!)
+強(+0.713±0.4)"><img class="pb-img" data-src="popn/banners/cdf575cbc6ef.png" alt="ミサコの日記 (見ちゃダメ!)" loading="lazy"><span class="pb-fallback">呪エモ?(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="大江戸元ロック(EX)
+元禄花吹雪
+強(+0.710±0.4)"><img class="pb-img" data-src="popn/banners/83d4f1449d5d.png" alt="元禄花吹雪" loading="lazy"><span class="pb-fallback">大江戸元ロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ハイパー乱世ポップ(EX)
+焔華
+強(+0.701±0.4)"><img class="pb-img" data-src="popn/banners/62c9abfc2592.png" alt="焔華" loading="lazy"><span class="pb-fallback">ハイパー乱世ポップ(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">상<span class="pb-count">51</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="氷華レゾナンス(EX)
+六花美人
+強(+0.693±0.5)"><img class="pb-img" data-src="popn/banners/4b71f0aa77d9.png" alt="六花美人" loading="lazy"><span class="pb-fallback">氷華レゾナンス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="スラッシュロア(EX)
+Shout It Out
+強(+0.687±0.5)"><img class="pb-img" data-src="popn/banners/07ac4d18dc42.png" alt="Shout It Out" loading="lazy"><span class="pb-fallback">スラッシュロア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アジアンコンチェルトREMIX Ⓤ (EX)
+鳳凰 ～Chinese Phoenix Mix～ Ⓤ
+強(+0.685±0.5)"><img class="pb-img" data-src="popn/banners/3065c269120b.png" alt="鳳凰 ～Chinese Phoenix Mix～ Ⓤ" loading="lazy"><span class="pb-fallback">アジアンコンチェルトREMIX Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="セツナ(EX)
+Bye Bye
+強(+0.680±0.4)"><img class="pb-img" data-src="popn/banners/5a83dbff9308.png" alt="Bye Bye" loading="lazy"><span class="pb-fallback">セツナ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="演説2(EX)
+告げてみことや かのもとに
+強(+0.664±0.5)"><img class="pb-img" data-src="popn/banners/583aa43a8cb9.png" alt="告げてみことや かのもとに" loading="lazy"><span class="pb-fallback">演説2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="メイドメタル(EX)
+ホーンテッド★メイドランチ
+強(+0.650±0.4)"><img class="pb-img" data-src="popn/banners/e6ab633bd3f0.png" alt="ホーンテッド★メイドランチ" loading="lazy"><span class="pb-fallback">メイドメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ポップミュージック(EX)
+うた
+強(+0.638±0.5)"><img class="pb-img" data-src="popn/banners/47e97c8fbf0a.png" alt="うた" loading="lazy"><span class="pb-fallback">ポップミュージック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="レッドランターン(EX)
+ほおずき程度には赤い頭髪
+強(+0.631±0.5)"><img class="pb-img" data-src="popn/banners/f6cc417600bd.png" alt="ほおずき程度には赤い頭髪" loading="lazy"><span class="pb-fallback">レッドランターン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="演説(EX)
+猿の経
+強(+0.629±0.5)"><img class="pb-img" data-src="popn/banners/88643065b9ec.png" alt="猿の経" loading="lazy"><span class="pb-fallback">演説(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ルミナスアートコア(EX)
+La Lumiere
+強(+0.629±0.4)"><img class="pb-img" data-src="popn/banners/ddd86983515d.png" alt="La Lumiere" loading="lazy"><span class="pb-fallback">ルミナスアートコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="エレジィ2(EX)
+この子の七つのお祝いに
+強(+0.626±0.5)"><img class="pb-img" data-src="popn/banners/ca3b3bb21c9a.png" alt="この子の七つのお祝いに" loading="lazy"><span class="pb-fallback">エレジィ2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ネフォロジー(EX)
+天空ジオグラフィ
+強(+0.621±0.5)"><img class="pb-img" data-src="popn/banners/f39ac762f63f.png" alt="天空ジオグラフィ" loading="lazy"><span class="pb-fallback">ネフォロジー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="オッタマトライバル(EX)
+オッタマゲッター
+強(+0.621±0.5)"><img class="pb-img" data-src="popn/banners/b416741c95b8.png" alt="オッタマゲッター" loading="lazy"><span class="pb-fallback">オッタマトライバル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ワールドツアーR(EX)
+Miracle 4 RELOADED
+強(+0.607±0.5)"><img class="pb-img" data-src="popn/banners/d2ecd17c924d.png" alt="Miracle 4 RELOADED" loading="lazy"><span class="pb-fallback">ワールドツアーR(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="トランスランス(EX)
+full-consciousness green
+強(+0.606±0.5)"><img class="pb-img" data-src="popn/banners/ec617a07ea02.png" alt="full-consciousness green" loading="lazy"><span class="pb-fallback">トランスランス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ヒップロック3.5(EX)
+差無来!!
+強(+0.606±0.6)"><img class="pb-img" data-src="popn/banners/bea86c835f00.png" alt="差無来!!" loading="lazy"><span class="pb-fallback">ヒップロック3.5(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ナニワヒーロー(EX)
+でんがな マンガナ
+強(+0.600±0.4)"><img class="pb-img" data-src="popn/banners/1b6b06ca4ca2.png" alt="でんがな マンガナ" loading="lazy"><span class="pb-fallback">ナニワヒーロー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エレポップ(EX)
+smile
+強(+0.600±0.4)"><img class="pb-img" data-src="popn/banners/26f580ae0efc.png" alt="smile" loading="lazy"><span class="pb-fallback">エレポップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="MCCフリースタイル(EX)
+エキサイティング！！も・ちゃ・ちゃ☆
+強(+0.595±0.4)"><img class="pb-img" data-src="popn/banners/3afbfdee70bc.png" alt="エキサイティング！！も・ちゃ・ちゃ☆" loading="lazy"><span class="pb-fallback">MCCフリースタイル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ナンキョク Ⓤ (EX)
+クラゲータ Ⓤ
+強(+0.592±0.4)"><img class="pb-img" data-src="popn/banners/8534f5383b71.png" alt="クラゲータ Ⓤ" loading="lazy"><span class="pb-fallback">ナンキョク Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エクスプロウル(EX)
+エクスプロウル
+強(+0.587±0.5)"><img class="pb-img" data-src="popn/banners/6cd237754d2d.png" alt="エクスプロウル" loading="lazy"><span class="pb-fallback">エクスプロウル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ヒップホップ(EX)
+焱影
+強(+0.566±0.4)"><img class="pb-img" data-src="popn/banners/458636f17834.png" alt="焱影" loading="lazy"><span class="pb-fallback">ヒップホップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="萌えおこしストラテジー Ⓤ (EX)
+地方創生☆チクワクティクス Ⓤ
+強(+0.564±0.4)"><img class="pb-img" data-src="popn/banners/c3e3f31e50b7.png" alt="地方創生☆チクワクティクス Ⓤ" loading="lazy"><span class="pb-fallback">萌えおこしストラテジー Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="スイーツプログレッシヴ(EX)
+ちくわパフェだよ☆CKP
+強(+0.528±0.5)"><img class="pb-img" data-src="popn/banners/65402bb24504.png" alt="ちくわパフェだよ☆CKP" loading="lazy"><span class="pb-fallback">スイーツプログレッシヴ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="幻想音樂(EX)
+αρχη
+強(+0.525±0.5)"><img class="pb-img" data-src="popn/banners/63323130d5b3.png" alt="αρχη" loading="lazy"><span class="pb-fallback">幻想音樂(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ヴァリアントレイヴ(EX)
+PUNISHER
+強(+0.521±0.4)"><img class="pb-img" data-src="popn/banners/ccc0bdea2c45.png" alt="PUNISHER" loading="lazy"><span class="pb-fallback">ヴァリアントレイヴ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="お米タル(EX)
+お米の美味しい炊き方、そしてお米を食べることによるその効果。
+強(+0.514±0.4)"><img class="pb-img" data-src="popn/banners/fb4307b2f2ad.png" alt="お米の美味しい炊き方、そしてお米を食べることによるその効果。" loading="lazy"><span class="pb-fallback">お米タル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ビビッド(EX)
+For Dear～
+強(+0.512±0.4)"><img class="pb-img" data-src="popn/banners/b72816e68c46.png" alt="For Dear～" loading="lazy"><span class="pb-fallback">ビビッド(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ピラミッド(EX)
+永遠という名の媚薬
+強(+0.504±0.5)"><img class="pb-img" data-src="popn/banners/0a231cca0929.png" alt="永遠という名の媚薬" loading="lazy"><span class="pb-fallback">ピラミッド(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ハッピー(EX)
+quaver♪
+強(+0.499±0.5)"><img class="pb-img" data-src="popn/banners/06b69c47acd5.png" alt="quaver♪" loading="lazy"><span class="pb-fallback">ハッピー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ヒップロック2(EX)
+男々道
+強(+0.494±0.7)"><img class="pb-img" data-src="popn/banners/5aab39d536ed.png" alt="男々道" loading="lazy"><span class="pb-fallback">ヒップロック2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ケンカドラム(EX)
+BBLLAASSTT!!
+強(+0.493±0.5)"><img class="pb-img" data-src="popn/banners/b77ef4562ef2.png" alt="BBLLAASSTT!!" loading="lazy"><span class="pb-fallback">ケンカドラム(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ヒルビリー(EX)
+Pa La La 42
+強(+0.488±0.5)"><img class="pb-img" data-src="popn/banners/dc44a6ad180f.png" alt="Pa La La 42" loading="lazy"><span class="pb-fallback">ヒルビリー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="エモーショナルデュオ Ⓤ (EX)
+カタルシスの月 Ⓤ
+強(+0.487±0.5)"><img class="pb-img" data-src="popn/banners/84672c3f968b.png" alt="カタルシスの月 Ⓤ" loading="lazy"><span class="pb-fallback">エモーショナルデュオ Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ハイパンク Ⓤ (EX)
+cobalt Ⓤ
+強(+0.480±0.5)"><img class="pb-img" data-src="popn/banners/0e684edbf82b.png" alt="cobalt Ⓤ" loading="lazy"><span class="pb-fallback">ハイパンク Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="エレクトロバロック(EX)
+Amalgamation
+強(+0.475±0.4)"><img class="pb-img" data-src="popn/banners/851e29877782.png" alt="Amalgamation" loading="lazy"><span class="pb-fallback">エレクトロバロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="マリンバコンテンポラリー(EX)
+放課後コンチェルティーノ～私だけの部室狂騒曲
+強(+0.473±0.4)"><img class="pb-img" data-src="popn/banners/5d60e677084e.png" alt="放課後コンチェルティーノ～私だけの部室狂騒曲" loading="lazy"><span class="pb-fallback">マリンバコンテンポラリー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ワールドエレクトロニカ(EX)
+fallen leaves -IIDX edition-
+強(+0.471±0.4)"><img class="pb-img" data-src="popn/banners/ec7692f91d76.png" alt="fallen leaves -IIDX edition-" loading="lazy"><span class="pb-fallback">ワールドエレクトロニカ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="サムライスラッシュ Ⓤ (EX)
+キリステゴメン Ⓤ
+強(+0.469±0.5)"><img class="pb-img" data-src="popn/banners/26b9e95c8de0.png" alt="キリステゴメン Ⓤ" loading="lazy"><span class="pb-fallback">サムライスラッシュ Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="コスモヴィジュアル2(EX)
+Revived After Ruined Shine
+強(+0.468±0.6)"><img class="pb-img" data-src="popn/banners/c2094555de3a.png" alt="Revived After Ruined Shine" loading="lazy"><span class="pb-fallback">コスモヴィジュアル2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ウインドシャッフル(EX)
+ÜBER BLANKENESE
+強(+0.447±0.5)"><img class="pb-img" data-src="popn/banners/eedd4ab02cbe.png" alt="ÜBER BLANKENESE" loading="lazy"><span class="pb-fallback">ウインドシャッフル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="オービタリック音頭(EX)
+ON-DO
+強(+0.437±0.7)"><img class="pb-img" data-src="popn/banners/b27804e7ec1b.png" alt="ON-DO" loading="lazy"><span class="pb-fallback">オービタリック音頭(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ダークオペラREMIX(EX)
+Der Wald (kors k Remix)
+強(+0.436±0.5)"><img class="pb-img" data-src="popn/banners/8bb17c5c2725.png" alt="Der Wald (kors k Remix)" loading="lazy"><span class="pb-fallback">ダークオペラREMIX(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="マダーロック Ⓤ (EX)
+Treasure Hoard Ⓤ
+強(+0.434±0.5)"><img class="pb-img" data-src="popn/banners/16e90f28821e.png" alt="Treasure Hoard Ⓤ" loading="lazy"><span class="pb-fallback">マダーロック Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="丼ベース(EX)
+Deep tenDon Reflex
+強(+0.423±0.6)"><img class="pb-img" data-src="popn/banners/5549d0bdf0ae.png" alt="Deep tenDon Reflex" loading="lazy"><span class="pb-fallback">丼ベース(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ませまてぃっく♥ま＋ま＝まじっく！(EX)
+ませまてぃっく♥ま×ま＝まじっく！
+強(+0.420±0.5)"><img class="pb-img" data-src="popn/banners/0c64a38f52df.png" alt="ませまてぃっく♥ま×ま＝まじっく！" loading="lazy"><span class="pb-fallback">ませまてぃっく♥ま＋ま＝まじっく！(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="レヴェラチューン(EX)
+Fate No.23
+強(+0.419±0.5)"><img class="pb-img" data-src="popn/banners/41b6b209b51a.png" alt="Fate No.23" loading="lazy"><span class="pb-fallback">レヴェラチューン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="神楽巫女オーバークロック(EX)
+乞い祈みの撫子
+強(+0.417±0.5)"><img class="pb-img" data-src="popn/banners/30607d27bd60.png" alt="乞い祈みの撫子" loading="lazy"><span class="pb-fallback">神楽巫女オーバークロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ちんどんジャズ(EX)
+文明開化
+強(+0.412±0.6)"><img class="pb-img" data-src="popn/banners/b31b4c2898f7.png" alt="文明開化" loading="lazy"><span class="pb-fallback">ちんどんジャズ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="姫コア(EX)
+KIMONO♥PRINCESS
+強(+0.412±0.5)"><img class="pb-img" data-src="popn/banners/135e5ee06189.png" alt="KIMONO♥PRINCESS" loading="lazy"><span class="pb-fallback">姫コア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="NUスタイルロカビリー Ⓤ (EX)
+Electronic or Treat! Ⓤ
+強(+0.400±0.5)"><img class="pb-img" data-src="popn/banners/53c46389a43c.png" alt="Electronic or Treat! Ⓤ" loading="lazy"><span class="pb-fallback">NUスタイルロカビリー Ⓤ (EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">중상<span class="pb-count">39</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エアロヴォエッジ(EX)
+Spiral Clouds
+中(+0.386±0.6)"><img class="pb-img" data-src="popn/banners/3c328557b82e.png" alt="Spiral Clouds" loading="lazy"><span class="pb-fallback">エアロヴォエッジ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="インテリジェントジャズ(EX)
+Head Scratcher
+中(+0.383±0.4)"><img class="pb-img" data-src="popn/banners/37306c439c11.png" alt="Head Scratcher" loading="lazy"><span class="pb-fallback">インテリジェントジャズ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="J-スピードメタル(EX)
+バンブーソード・ガール
+中(+0.379±0.6)"><img class="pb-img" data-src="popn/banners/aa63d2aa29f1.png" alt="バンブーソード・ガール" loading="lazy"><span class="pb-fallback">J-スピードメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ジャパメタ(EX)
+Craze for You
+中(+0.370±0.6)"><img class="pb-img" data-src="popn/banners/ff8aea70a382.png" alt="Craze for You" loading="lazy"><span class="pb-fallback">ジャパメタ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="デジクロック(EX)
+ACCELERATION
+中(+0.353±0.7)"><img class="pb-img" data-src="popn/banners/f0c3d79d3754.png" alt="ACCELERATION" loading="lazy"><span class="pb-fallback">デジクロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="一触即発☆禅ガール Ⓤ (EX)
+一触即発☆禅ガール Ⓤ
+中(+0.338±0.5)"><img class="pb-img" data-src="popn/banners/0f02d530d5f4.png" alt="一触即発☆禅ガール Ⓤ" loading="lazy"><span class="pb-fallback">一触即発☆禅ガール Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="コスモボヤージュ(EX)
+astral_dismantle
+中(+0.324±0.5)"><img class="pb-img" data-src="popn/banners/e977613512b4.png" alt="astral_dismantle" loading="lazy"><span class="pb-fallback">コスモボヤージュ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ハードケルト(EX)
+Caradbolg
+中(+0.317±0.5)"><img class="pb-img" data-src="popn/banners/2f58c7085de0.png" alt="Caradbolg" loading="lazy"><span class="pb-fallback">ハードケルト(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="アニマソング(EX)
+朱と碧のランページ
+中(+0.311±0.5)"><img class="pb-img" data-src="popn/banners/0b30d898d19f.png" alt="朱と碧のランページ" loading="lazy"><span class="pb-fallback">アニマソング(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="モンゴル(EX)
+怒れる大きな白い馬
+中(+0.307±0.7)"><img class="pb-img" data-src="popn/banners/69317f82800b.png" alt="怒れる大きな白い馬" loading="lazy"><span class="pb-fallback">モンゴル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="リバースアウト(EX)
+Visterhv
+中(+0.306±0.5)"><img class="pb-img" data-src="popn/banners/4c4794c0be46.png" alt="Visterhv" loading="lazy"><span class="pb-fallback">リバースアウト(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="クラシカルアートコア(EX)
+unisonote
+中(+0.298±0.5)"><img class="pb-img" data-src="popn/banners/84192f204a67.png" alt="unisonote" loading="lazy"><span class="pb-fallback">クラシカルアートコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アンセムコア Ⓤ (H)
+perditus†paradisus Ⓤ
+中(+0.293±0.4)"><img class="pb-img" data-src="popn/banners/db9a1af2b679.png" alt="perditus†paradisus Ⓤ" loading="lazy"><span class="pb-fallback">アンセムコア Ⓤ (H)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="medal e"></span><div class="pb-cell" title="ティーラプソディ(EX)
+Russian Caravan Rhapsody
+中(+0.277±0.5)"><img class="pb-img" data-src="popn/banners/ee23ffd3efee.png" alt="Russian Caravan Rhapsody" loading="lazy"><span class="pb-fallback">ティーラプソディ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ヘビーメタル(EX)
+LIKE A VAMPIRE
+中(+0.265±0.6)"><img class="pb-img" data-src="popn/banners/b4d404aea795.png" alt="LIKE A VAMPIRE" loading="lazy"><span class="pb-fallback">ヘビーメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="シュヴァルツァー(EX)
+Versa
+中(+0.262±0.6)"><img class="pb-img" data-src="popn/banners/373e30ea4435.png" alt="Versa" loading="lazy"><span class="pb-fallback">シュヴァルツァー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="撫子スピードメタル(EX)
+朧月覆う雲をも裂きぬ
+中(+0.262±0.6)"><img class="pb-img" data-src="popn/banners/b5d8765b6d56.png" alt="朧月覆う雲をも裂きぬ" loading="lazy"><span class="pb-fallback">撫子スピードメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ハードオリエンタル(EX)
+弾幕信仰
+中(+0.243±0.4)"><img class="pb-img" data-src="popn/banners/d98ae4ae2428.png" alt="弾幕信仰" loading="lazy"><span class="pb-fallback">ハードオリエンタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="プログレッシブトライバル(EX)
+Saturn
+中(+0.238±0.6)"><img class="pb-img" data-src="popn/banners/7c14ab20f3a9.png" alt="Saturn" loading="lazy"><span class="pb-fallback">プログレッシブトライバル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="サイバーウエスタン(EX)
+PITAゴラス☆KISS
+中(+0.231±0.6)"><img class="pb-img" data-src="popn/banners/a5f5069689d2.png" alt="PITAゴラス☆KISS" loading="lazy"><span class="pb-fallback">サイバーウエスタン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エモクトロ Ⓤ (EX)
+少年リップルズ Ⓤ
+中(+0.229±0.5)"><img class="pb-img" data-src="popn/banners/0ccef23c6fee.png" alt="少年リップルズ Ⓤ" loading="lazy"><span class="pb-fallback">エモクトロ Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="オカルテイションヴィジュアル(EX)
+造花の貌
+中(+0.218±0.5)"><img class="pb-img" data-src="popn/banners/626a2115d6aa.png" alt="造花の貌" loading="lazy"><span class="pb-fallback">オカルテイションヴィジュアル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="カイジュウ(EX)
+突然ゴルゴンゾーラ
+中(+0.213±0.7)"><img class="pb-img" data-src="popn/banners/39460ee270ea.png" alt="突然ゴルゴンゾーラ" loading="lazy"><span class="pb-fallback">カイジュウ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="オペラ・インプロヴィザーレ(EX)
+Nove Primavere
+中(+0.211±0.7)"><img class="pb-img" data-src="popn/banners/a8204a2a3480.png" alt="Nove Primavere" loading="lazy"><span class="pb-fallback">オペラ・インプロヴィザーレ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="クラシック6(EX)
+maritare!
+中(+0.210±0.7)"><img class="pb-img" data-src="popn/banners/a2347a3450d2.png" alt="maritare!" loading="lazy"><span class="pb-fallback">クラシック6(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ロックビリー(EX)
+ススメ！少年！！
+中(+0.206±0.6)"><img class="pb-img" data-src="popn/banners/0c42ed0682a0.png" alt="ススメ！少年！！" loading="lazy"><span class="pb-fallback">ロックビリー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ジャズホリック(EX)
+NINE PIECE
+中(+0.188±0.5)"><img class="pb-img" data-src="popn/banners/e8b31b46a103.png" alt="NINE PIECE" loading="lazy"><span class="pb-fallback">ジャズホリック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="千本桜 Ⓤ (EX)
+千本桜 Ⓤ
+中(+0.183±0.5)"><img class="pb-img" data-src="popn/banners/763b126116ab.png" alt="千本桜 Ⓤ" loading="lazy"><span class="pb-fallback">千本桜 Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="レーシング(EX)
+violently car
+中(+0.182±0.7)"><img class="pb-img" data-src="popn/banners/6f1d9b599e04.png" alt="violently car" loading="lazy"><span class="pb-fallback">レーシング(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ラウドメタル(EX)
+I just hate you
+中(+0.179±0.6)"><img class="pb-img" data-src="popn/banners/6c0b30ee38a7.png" alt="I just hate you" loading="lazy"><span class="pb-fallback">ラウドメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="グリッチダブステップ(EX)
+Necroxis Girl
+中(+0.179±0.5)"><img class="pb-img" data-src="popn/banners/ccd9cb13ee16.png" alt="Necroxis Girl" loading="lazy"><span class="pb-fallback">グリッチダブステップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="カイゾク(EX)
+KING of the SEA
+中(+0.176±0.5)"><img class="pb-img" data-src="popn/banners/20cd27cef3b8.png" alt="KING of the SEA" loading="lazy"><span class="pb-fallback">カイゾク(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ネジロック(EX)
+螺子之人
+中(+0.174±0.6)"><img class="pb-img" data-src="popn/banners/ce20fb922623.png" alt="螺子之人" loading="lazy"><span class="pb-fallback">ネジロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="忍者メタル(EX)
+背水之陣
+中(+0.165±0.5)"><img class="pb-img" data-src="popn/banners/c3f092e1271a.png" alt="背水之陣" loading="lazy"><span class="pb-fallback">忍者メタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="オートメーションパラダイス(EX)
+SDVX REMIX SELECTION for pop&#x27;n music vol.01
+中(+0.165±0.4)"><img class="pb-img" data-src="popn/banners/67e06c1a2561.png" alt="SDVX REMIX SELECTION for pop&#x27;n music vol.01" loading="lazy"><span class="pb-fallback">オートメーションパラダイス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="アパショナード(EX)
+El venenciador
+中(+0.156±0.5)"><img class="pb-img" data-src="popn/banners/f328131293e9.png" alt="El venenciador" loading="lazy"><span class="pb-fallback">アパショナード(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="リンセイ(EX)
+カゲロウ
+中(+0.150±0.6)"><img class="pb-img" data-src="popn/banners/f02ac4e113f3.png" alt="カゲロウ" loading="lazy"><span class="pb-fallback">リンセイ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ポッピングアンサンブル(EX)
+popcorn parade
+中(+0.149±0.6)"><img class="pb-img" data-src="popn/banners/d718ca2e180e.png" alt="popcorn parade" loading="lazy"><span class="pb-fallback">ポッピングアンサンブル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ハイパードラマティック(EX)
+薔薇は永遠に美しく
+中(+0.143±0.5)"><img class="pb-img" data-src="popn/banners/52d28a459749.png" alt="薔薇は永遠に美しく" loading="lazy"><span class="pb-fallback">ハイパードラマティック(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">중<span class="pb-count">42</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ロープレサーガ(EX)
+僕らの旅はどこまでも
+中(+0.133±0.5)"><img class="pb-img" data-src="popn/banners/15add31591f4.png" alt="僕らの旅はどこまでも" loading="lazy"><span class="pb-fallback">ロープレサーガ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ももたロック(EX)
+もうあおむけでいくしかない
+中(+0.123±0.6)"><img class="pb-img" data-src="popn/banners/d6ec7471b81b.png" alt="もうあおむけでいくしかない" loading="lazy"><span class="pb-fallback">ももたロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="エピックテクノ(EX)
+龍と少女とデコヒーレンス
+中(+0.115±0.6)"><img class="pb-img" data-src="popn/banners/95e6006bf064.png" alt="龍と少女とデコヒーレンス" loading="lazy"><span class="pb-fallback">エピックテクノ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="フィーバーロボREMIX(EX)
+踊るフィーバーロボ Eu-Robot Mix
+中(+0.099±0.5)"><img class="pb-img" data-src="popn/banners/183636d0b1c2.png" alt="踊るフィーバーロボ Eu-Robot Mix" loading="lazy"><span class="pb-fallback">フィーバーロボREMIX(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ハピコアMAX(EX)
+LIMIT TOPPA REVOLUTION
+中(+0.097±0.6)"><img class="pb-img" data-src="popn/banners/e63bbaa1454e.png" alt="LIMIT TOPPA REVOLUTION" loading="lazy"><span class="pb-fallback">ハピコアMAX(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="トランスコア(EX)
+FLOWER
+中(+0.094±0.6)"><img class="pb-img" data-src="popn/banners/f2a1272816dc.png" alt="FLOWER" loading="lazy"><span class="pb-fallback">トランスコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ハッピーハードコア(EX)
+Sweet Sweet ♥ Magic
+中(+0.077±0.5)"><img class="pb-img" data-src="popn/banners/626f130af755.png" alt="Sweet Sweet ♥ Magic" loading="lazy"><span class="pb-fallback">ハッピーハードコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="セツナトリップ Ⓤ (EX)
+セツナトリップ Ⓤ
+中(+0.069±0.6)"><img class="pb-img" data-src="popn/banners/c74b7c7742c1.png" alt="セツナトリップ Ⓤ" loading="lazy"><span class="pb-fallback">セツナトリップ Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="グリーニング2(EX)
+サケビノミドリ
+中(+0.067±0.5)"><img class="pb-img" data-src="popn/banners/ab44c35098ef.png" alt="サケビノミドリ" loading="lazy"><span class="pb-fallback">グリーニング2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ロック(EX)
+Aftermath
+中(+0.059±0.6)"><img class="pb-img" data-src="popn/banners/ba9cefa17808.png" alt="Aftermath" loading="lazy"><span class="pb-fallback">ロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="DTMスピードラン(EX)
+Any%
+中(+0.055±0.4)"><img class="pb-img" data-src="popn/banners/99a9b5f9e3ca.png" alt="Any%" loading="lazy"><span class="pb-fallback">DTMスピードラン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="近代絶頂音楽(EX)
+天庭
+中(+0.054±0.6)"><img class="pb-img" data-src="popn/banners/a920425499ef.png" alt="天庭" loading="lazy"><span class="pb-fallback">近代絶頂音楽(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="キルトREMIX(EX)
+キルト(Patchworker RMX)
+中(+0.052±0.4)"><img class="pb-img" data-src="popn/banners/621a4a120ad4.png" alt="キルト(Patchworker RMX)" loading="lazy"><span class="pb-fallback">キルトREMIX(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="フォレストスノウ2(EX)
+白夜幻燈
+中(+0.047±0.6)"><img class="pb-img" data-src="popn/banners/be3e58312138.png" alt="白夜幻燈" loading="lazy"><span class="pb-fallback">フォレストスノウ2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ブレスドワルツ(EX)
+アルファ・スカイ
+中(+0.039±0.6)"><img class="pb-img" data-src="popn/banners/ec91a6513b41.png" alt="アルファ・スカイ" loading="lazy"><span class="pb-fallback">ブレスドワルツ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="一閃(EX)
+彼女は快刀乱麻
+中(+0.034±0.6)"><img class="pb-img" data-src="popn/banners/399c29d7b0a3.png" alt="彼女は快刀乱麻" loading="lazy"><span class="pb-fallback">一閃(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="クリスタリウム(EX)
+水晶塔のオルカ
+中(+0.033±0.4)"><img class="pb-img" data-src="popn/banners/39e007924d4a.png" alt="水晶塔のオルカ" loading="lazy"><span class="pb-fallback">クリスタリウム(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="和風プログレッシブ(EX)
+たまゆら
+中(+0.030±0.5)"><img class="pb-img" data-src="popn/banners/160f7afff93d.png" alt="たまゆら" loading="lazy"><span class="pb-fallback">和風プログレッシブ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="クリムゾン(EX)
+暴レ焔
+中(+0.028±0.5)"><img class="pb-img" data-src="popn/banners/e0f297be9a3b.png" alt="暴レ焔" loading="lazy"><span class="pb-fallback">クリムゾン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アゲモノハードバップ(EX)
+ハートのフリット
+中(+0.027±0.6)"><img class="pb-img" data-src="popn/banners/89236eaf857c.png" alt="ハートのフリット" loading="lazy"><span class="pb-fallback">アゲモノハードバップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="リベリオン(EX)
+INFINITY
+中(+0.020±0.6)"><img class="pb-img" data-src="popn/banners/bb6e7841dba2.png" alt="INFINITY" loading="lazy"><span class="pb-fallback">リベリオン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="クラシック7(EX)
+The tyro’s reverie
+中(+0.016±0.6)"><img class="pb-img" data-src="popn/banners/d22f3daa8537.png" alt="The tyro’s reverie" loading="lazy"><span class="pb-fallback">クラシック7(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="スッポコチップニャーン(EX)
+ムーニャポヨポヨスッポコニャーゴ
+中(+0.009±0.5)"><img class="pb-img" data-src="popn/banners/9bf489bf06ed.png" alt="ムーニャポヨポヨスッポコニャーゴ" loading="lazy"><span class="pb-fallback">スッポコチップニャーン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="スタイリッシュテクノ(EX)
+Stylus
+中(+0.008±0.6)"><img class="pb-img" data-src="popn/banners/957400ac1d92.png" alt="Stylus" loading="lazy"><span class="pb-fallback">スタイリッシュテクノ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ゾディアックオラクル1(EX)
+ストレイ・マーチ
+中(+0.000±0.6)"><img class="pb-img" data-src="popn/banners/09a733353b3c.png" alt="ストレイ・マーチ" loading="lazy"><span class="pb-fallback">ゾディアックオラクル1(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ドラムンコアダスト3(EX)
+Mychronicle
+中(+0.000±0.6)"><img class="pb-img" data-src="popn/banners/b95a4e1d8b30.png" alt="Mychronicle" loading="lazy"><span class="pb-fallback">ドラムンコアダスト3(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ターバン(EX)
+manhattan sports club
+中(-0.015±0.6)"><img class="pb-img" data-src="popn/banners/0f8626cfbc0a.png" alt="manhattan sports club" loading="lazy"><span class="pb-fallback">ターバン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="カオステイスト(H)
+ジオメトリック∮ティーパーティー
+中(-0.027±0.7)"><img class="pb-img" data-src="popn/banners/578a3c7ce778.png" alt="ジオメトリック∮ティーパーティー" loading="lazy"><span class="pb-fallback">カオステイスト(H)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ブレス(EX)
+TRUTH behind U
+中(-0.032±0.7)"><img class="pb-img" data-src="popn/banners/d26b01512b2f.png" alt="TRUTH behind U" loading="lazy"><span class="pb-fallback">ブレス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="あやかしロック(EX)
+情操ディストピア
+中(-0.035±0.6)"><img class="pb-img" data-src="popn/banners/5a13d89270d3.png" alt="情操ディストピア" loading="lazy"><span class="pb-fallback">あやかしロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="フューチャーフュージョン2(EX)
+speedstar[02]
+中(-0.035±0.5)"><img class="pb-img" data-src="popn/banners/80ac25890a7f.png" alt="speedstar[02]" loading="lazy"><span class="pb-fallback">フューチャーフュージョン2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="デパファンク(EX)
+デパ地下のお話
+中(-0.039±0.6)"><img class="pb-img" data-src="popn/banners/b9388d1b780a.png" alt="デパ地下のお話" loading="lazy"><span class="pb-fallback">デパファンク(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="チテイタンケン(EX)
+スーパーモグー
+中(-0.039±0.5)"><img class="pb-img" data-src="popn/banners/56871da08ee6.png" alt="スーパーモグー" loading="lazy"><span class="pb-fallback">チテイタンケン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="リバースサイトランス(EX)
+UROBOROS OVERDIVE
+中(-0.050±0.5)"><img class="pb-img" data-src="popn/banners/632008144e15.png" alt="UROBOROS OVERDIVE" loading="lazy"><span class="pb-fallback">リバースサイトランス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ロービットサバイバー(EX)
+virtual killer
+中(-0.086±0.7)"><img class="pb-img" data-src="popn/banners/e46fcf1f9bd3.png" alt="virtual killer" loading="lazy"><span class="pb-fallback">ロービットサバイバー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="シンフォニックメタル(EX)
+Holy Forest
+中(-0.087±0.5)"><img class="pb-img" data-src="popn/banners/dd39b1b6ee70.png" alt="Holy Forest" loading="lazy"><span class="pb-fallback">シンフォニックメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="medal e"></span><div class="pb-cell" title="スノーウィーコア2(EX)
+ice crystals
+中(-0.088±0.6)"><img class="pb-img" data-src="popn/banners/79ea141ae592.png" alt="ice crystals" loading="lazy"><span class="pb-fallback">スノーウィーコア2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="トキシックゴス(EX)
+Monkshood
+中(-0.096±0.5)"><img class="pb-img" data-src="popn/banners/10ab9328251f.png" alt="Monkshood" loading="lazy"><span class="pb-fallback">トキシックゴス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ウィザウチュナイ-ゼクス-(EX)
+Squeeze
+中(-0.118±0.5)"><img class="pb-img" data-src="popn/banners/92c9ea71c15c.png" alt="Squeeze" loading="lazy"><span class="pb-fallback">ウィザウチュナイ-ゼクス-(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="JAM(EX)
+HypArcSin(x)
+中(-0.121±0.5)"><img class="pb-img" data-src="popn/banners/610c9d5f8d56.png" alt="HypArcSin(x)" loading="lazy"><span class="pb-fallback">JAM(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="アンセムトランスREMIX(EX)
+Votum stellarum -forest #25 RMX-
+中(-0.127±0.6)"><img class="pb-img" data-src="popn/banners/8063e8b80a9f.png" alt="Votum stellarum -forest #25 RMX-" loading="lazy"><span class="pb-fallback">アンセムトランスREMIX(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ハッピーフューチャーコア(EX)
+SPACE CRASH LANDING
+中(-0.133±0.6)"><img class="pb-img" data-src="popn/banners/ac1e9fea83b0.png" alt="SPACE CRASH LANDING" loading="lazy"><span class="pb-fallback">ハッピーフューチャーコア(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">중하<span class="pb-count">35</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="コラージュトーン(EX)
+コルトーン
+中(-0.136±0.5)"><img class="pb-img" data-src="popn/banners/67df4b29b3a3.png" alt="コルトーン" loading="lazy"><span class="pb-fallback">コラージュトーン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アイリッシュミソロジー(EX)
+Amulet of Enbarr
+中(-0.143±0.6)"><img class="pb-img" data-src="popn/banners/af71c08023b5.png" alt="Amulet of Enbarr" loading="lazy"><span class="pb-fallback">アイリッシュミソロジー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="コンテンポラリーネイション(EX)
+BEYOND THE EARTH
+中(-0.149±0.4)"><img class="pb-img" data-src="popn/banners/424be2dd6fbf.png" alt="BEYOND THE EARTH" loading="lazy"><span class="pb-fallback">コンテンポラリーネイション(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ファンキーガバ(EX)
+Double Dribble
+中(-0.161±0.4)"><img class="pb-img" data-src="popn/banners/6546b82e07fe.png" alt="Double Dribble" loading="lazy"><span class="pb-fallback">ファンキーガバ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="サーカス(EX)
+フリーパス
+中(-0.170±0.6)"><img class="pb-img" data-src="popn/banners/e5715acdddaa.png" alt="フリーパス" loading="lazy"><span class="pb-fallback">サーカス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="Floccinaucinihilipilification(EX)
+Floccinaucinihilipilification
+中(-0.179±0.6)"><img class="pb-img" data-src="popn/banners/622b7fa2eb03.png" alt="Floccinaucinihilipilification" loading="lazy"><span class="pb-fallback">Floccinaucinihilipilification(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ジャジーグルーヴ(EX)
+ISERBROOK
+中(-0.181±0.6)"><img class="pb-img" data-src="popn/banners/600e639a8fca.png" alt="ISERBROOK" loading="lazy"><span class="pb-fallback">ジャジーグルーヴ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="プログレッシブ(EX)
+V
+中(-0.183±0.7)"><img class="pb-img" data-src="popn/banners/c9ee5681d3c5.png" alt="V" loading="lazy"><span class="pb-fallback">プログレッシブ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="フローティングフュージョン(EX)
+Levitation Minneapolis
+中(-0.183±0.5)"><img class="pb-img" data-src="popn/banners/d676b9cab1a2.png" alt="Levitation Minneapolis" loading="lazy"><span class="pb-fallback">フローティングフュージョン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="爆走ユーロビート(EX)
+情熱タンデムRUNAWAY
+中(-0.190±0.5)"><img class="pb-img" data-src="popn/banners/caaf2c1cbbde.png" alt="情熱タンデムRUNAWAY" loading="lazy"><span class="pb-fallback">爆走ユーロビート(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ヴェルヴェットバレットヒット(EX)
+ヴェルヴェットバレット
+中(-0.193±0.6)"><img class="pb-img" data-src="popn/banners/ef11fd61a2a1.png" alt="ヴェルヴェットバレット" loading="lazy"><span class="pb-fallback">ヴェルヴェットバレットヒット(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ラウンジポップ(EX)
+Linus
+中(-0.204)"><img class="pb-img" data-src="popn/banners/e49fbc8fa454.png" alt="Linus" loading="lazy"><span class="pb-fallback">ラウンジポップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="空想ファンタジーシリーズ(EX)
+眠りの国のステラ
+中(-0.204±0.4)"><img class="pb-img" data-src="popn/banners/d817b604f35f.png" alt="眠りの国のステラ" loading="lazy"><span class="pb-fallback">空想ファンタジーシリーズ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ハイパーロッケンローレ Ⓤ (EX)
+エイプリルフールの唄 Ⓤ
+中(-0.227±0.6)"><img class="pb-img" data-src="popn/banners/ce203e1d39ba.png" alt="エイプリルフールの唄 Ⓤ" loading="lazy"><span class="pb-fallback">ハイパーロッケンローレ Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ボルテナイズドドリームステップ(EX)
+ユメブキ
+中(-0.227±0.5)"><img class="pb-img" data-src="popn/banners/a0aaa20acd3e.png" alt="ユメブキ" loading="lazy"><span class="pb-fallback">ボルテナイズドドリームステップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="medal e"></span><div class="pb-cell" title="ハイブリープ(EX)
+恋する☆宇宙戦争っ!!
+中(-0.229±0.6)"><img class="pb-img" data-src="popn/banners/044dfe0c359b.png" alt="恋する☆宇宙戦争っ!!" loading="lazy"><span class="pb-fallback">ハイブリープ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="昭和ノワール(EX)
+誰がために陽はのぼる
+中(-0.234±0.6)"><img class="pb-img" data-src="popn/banners/f33bbae9b91a.png" alt="誰がために陽はのぼる" loading="lazy"><span class="pb-fallback">昭和ノワール(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="下克上ドラムンベース(EX)
+Ge-Ko-Ku-Jo
+中(-0.255±0.5)"><img class="pb-img" data-src="popn/banners/e519a938ad67.png" alt="Ge-Ko-Ku-Jo" loading="lazy"><span class="pb-fallback">下克上ドラムンベース(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="徒華ロック(EX)
+極悪の華
+中(-0.267±0.5)"><img class="pb-img" data-src="popn/banners/951264b9e866.png" alt="極悪の華" loading="lazy"><span class="pb-fallback">徒華ロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="スカーレット2(EX)
+煌-灼熱の裁き-
+中(-0.274±0.5)"><img class="pb-img" data-src="popn/banners/fbb678e7a8ff.png" alt="煌-灼熱の裁き-" loading="lazy"><span class="pb-fallback">スカーレット2(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アスレチックミート(EX)
+一発逆転！××だらけのハッピー大運動会！！
+中(-0.276±0.7)"><img class="pb-img" data-src="popn/banners/cfabff6e3cd2.png" alt="一発逆転！××だらけのハッピー大運動会！！" loading="lazy"><span class="pb-fallback">アスレチックミート(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="十界(EX)
+十界
+中(-0.304±0.5)"><img class="pb-img" data-src="popn/banners/7e8e9333bf3a.png" alt="十界" loading="lazy"><span class="pb-fallback">十界(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="セイクリッドコア(EX)
+STERLING SILVER
+中(-0.308±0.6)"><img class="pb-img" data-src="popn/banners/732b5ef1267e.png" alt="STERLING SILVER" loading="lazy"><span class="pb-fallback">セイクリッドコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ヤオヨロズ(EX)
+8000000
+中(-0.322±0.6)"><img class="pb-img" data-src="popn/banners/58ad2672e63e.png" alt="8000000" loading="lazy"><span class="pb-fallback">ヤオヨロズ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="パニックコア(EX)
+Hatcha Metcha Party
+中(-0.347±0.5)"><img class="pb-img" data-src="popn/banners/2432d490fa89.png" alt="Hatcha Metcha Party" loading="lazy"><span class="pb-fallback">パニックコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="大宇宙の法典(EX)
+天庭 おとこのこ編
+中(-0.353±0.5)"><img class="pb-img" data-src="popn/banners/7f0c18a252f3.png" alt="天庭 おとこのこ編" loading="lazy"><span class="pb-fallback">大宇宙の法典(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ラストアーツ(EX)
+刃図羅
+中(-0.356±0.5)"><img class="pb-img" data-src="popn/banners/08935844b019.png" alt="刃図羅" loading="lazy"><span class="pb-fallback">ラストアーツ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="フルコースランブル(EX)
+On dish or maindish?
+中(-0.357±0.5)"><img class="pb-img" data-src="popn/banners/c2d64bdd518f.png" alt="On dish or maindish?" loading="lazy"><span class="pb-fallback">フルコースランブル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="禅ジャズ(EX)
+明鏡止水
+中(-0.363±0.6)"><img class="pb-img" data-src="popn/banners/de5ef760c8e4.png" alt="明鏡止水" loading="lazy"><span class="pb-fallback">禅ジャズ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ドリーミードラムン Ⓤ (EX)
+Sprite Digital Ⓤ
+中(-0.363±0.6)"><img class="pb-img" data-src="popn/banners/f0ce6e3c8cd2.png" alt="Sprite Digital Ⓤ" loading="lazy"><span class="pb-fallback">ドリーミードラムン Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ホーンテッドセッション(EX)
+Invisible Farewell
+中(-0.365±0.5)"><img class="pb-img" data-src="popn/banners/2b7c01c786cd.png" alt="Invisible Farewell" loading="lazy"><span class="pb-fallback">ホーンテッドセッション(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ブレイクコア(EX)
+Cookie Bouquets
+中(-0.365±0.4)"><img class="pb-img" data-src="popn/banners/5d15b4249599.png" alt="Cookie Bouquets" loading="lazy"><span class="pb-fallback">ブレイクコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ゴアトランス(EX)
+IMPLANTATION
+中(-0.368±0.7)"><img class="pb-img" data-src="popn/banners/85369c5d8e42.png" alt="IMPLANTATION" loading="lazy"><span class="pb-fallback">ゴアトランス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="コンテンポラリーセッション(EX)
+Reconsideration
+中(-0.388±0.4)"><img class="pb-img" data-src="popn/banners/313d56014b64.png" alt="Reconsideration" loading="lazy"><span class="pb-fallback">コンテンポラリーセッション(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="中華ロック(EX)
+已経忍不住了
+中(-0.393±0.5)"><img class="pb-img" data-src="popn/banners/8070fd0f4218.png" alt="已経忍不住了" loading="lazy"><span class="pb-fallback">中華ロック(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">하<span class="pb-count">40</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ガールズスピードコア(EX)
+The Die is cast.
+弱(-0.400±0.5)"><img class="pb-img" data-src="popn/banners/7ed4fa97bb98.png" alt="The Die is cast." loading="lazy"><span class="pb-fallback">ガールズスピードコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="エンカREMIX(EX)
+お江戸花吹雪 TEYAN-day MIX
+弱(-0.401±0.7)"><img class="pb-img" data-src="popn/banners/b8e7abb3fd03.png" alt="お江戸花吹雪 TEYAN-day MIX" loading="lazy"><span class="pb-fallback">エンカREMIX(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="スケアリーブギ(EX)
+Swinging Skulls
+弱(-0.412±0.5)"><img class="pb-img" data-src="popn/banners/e74935d32085.png" alt="Swinging Skulls" loading="lazy"><span class="pb-fallback">スケアリーブギ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="獄ロック(EX)
+地の記 獄編
+弱(-0.419±0.7)"><img class="pb-img" data-src="popn/banners/d8196dfeccf8.png" alt="地の記 獄編" loading="lazy"><span class="pb-fallback">獄ロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="シスターメタル(EX)
+叛逆のディスパレート
+弱(-0.428±0.6)"><img class="pb-img" data-src="popn/banners/36c8e48d5e9a.png" alt="叛逆のディスパレート" loading="lazy"><span class="pb-fallback">シスターメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="戦乙女ロック(EX)
+乙女繚乱 舞い咲き誇れ
+弱(-0.430±0.6)"><img class="pb-img" data-src="popn/banners/59f67fb24e40.png" alt="乙女繚乱 舞い咲き誇れ" loading="lazy"><span class="pb-fallback">戦乙女ロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="medal e"></span><div class="pb-cell" title="おしゃまスウィング(EX)
+なまいきプリンセス
+弱(-0.443±0.6)"><img class="pb-img" data-src="popn/banners/bdd8cf00c476.png" alt="なまいきプリンセス" loading="lazy"><span class="pb-fallback">おしゃまスウィング(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="アカシックハードコア(EX)
+PRANA
+弱(-0.457±0.6)"><img class="pb-img" data-src="popn/banners/b2b6794d0b38.png" alt="PRANA" loading="lazy"><span class="pb-fallback">アカシックハードコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ヴァイオリンプログレッシブ(EX)
+ポルターガイスト
+弱(-0.473±0.5)"><img class="pb-img" data-src="popn/banners/dd15ea4c569f.png" alt="ポルターガイスト" loading="lazy"><span class="pb-fallback">ヴァイオリンプログレッシブ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="medal e"></span><div class="pb-cell" title="ファラオビームステップ(EX)
+Cleopatrysm
+弱(-0.477±0.5)"><img class="pb-img" data-src="popn/banners/cfce12974ce3.png" alt="Cleopatrysm" loading="lazy"><span class="pb-fallback">ファラオビームステップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エッジ(EX)
+雷君
+弱(-0.479±0.6)"><img class="pb-img" data-src="popn/banners/e370d8c00efb.png" alt="雷君" loading="lazy"><span class="pb-fallback">エッジ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ワールド(EX)
+AsiaN distractive
+弱(-0.480±0.5)"><img class="pb-img" data-src="popn/banners/c9ff3994b674.png" alt="AsiaN distractive" loading="lazy"><span class="pb-fallback">ワールド(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ディバインプログレッシヴ(EX)
+デュスノミア
+弱(-0.494±0.5)"><img class="pb-img" data-src="popn/banners/fa761c2817f7.png" alt="デュスノミア" loading="lazy"><span class="pb-fallback">ディバインプログレッシヴ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="A.I.ダークネス(EX)
+DOES NOT COMPUTE
+弱(-0.497±0.6)"><img class="pb-img" data-src="popn/banners/e7897b6b9303.png" alt="DOES NOT COMPUTE" loading="lazy"><span class="pb-fallback">A.I.ダークネス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="フォレストハウル(EX)
+Habits
+弱(-0.497±0.6)"><img class="pb-img" data-src="popn/banners/45ab397be23b.png" alt="Habits" loading="lazy"><span class="pb-fallback">フォレストハウル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="サプライズコア(EX)
+Jack in the Box
+弱(-0.502±0.5)"><img class="pb-img" data-src="popn/banners/b9fe1a7ba350.png" alt="Jack in the Box" loading="lazy"><span class="pb-fallback">サプライズコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ギャラクティックシンフォニー(EX)
+革命パッショネイト
+弱(-0.503±0.6)"><img class="pb-img" data-src="popn/banners/0f4fac28c029.png" alt="革命パッショネイト" loading="lazy"><span class="pb-fallback">ギャラクティックシンフォニー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="スカーレットドライブ(EX)
+BLAZE∞BREEZE
+弱(-0.509±0.6)"><img class="pb-img" data-src="popn/banners/babc05fcf990.png" alt="BLAZE∞BREEZE" loading="lazy"><span class="pb-fallback">スカーレットドライブ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ハッピーハードコア(EX)
+I&#x27;m so Happy
+弱(-0.533±0.6)"><img class="pb-img" data-src="popn/banners/fa2c84983c42.png" alt="I&#x27;m so Happy" loading="lazy"><span class="pb-fallback">ハッピーハードコア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="マーベラスチアー(EX)
+Catch Our Fire!
+弱(-0.534±0.5)"><img class="pb-img" data-src="popn/banners/7ec0f56bbe09.png" alt="Catch Our Fire!" loading="lazy"><span class="pb-fallback">マーベラスチアー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="クロスブリード(EX)
+鴉
+弱(-0.536±0.5)"><img class="pb-img" data-src="popn/banners/9dfa6d10b21a.png" alt="鴉" loading="lazy"><span class="pb-fallback">クロスブリード(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="medal e"></span><div class="pb-cell" title="撫子ロック(EX)
+凛として咲く花の如く ～ひなビタ♪ edition～
+弱(-0.541±0.6)"><img class="pb-img" data-src="popn/banners/10143b7ed28e.png" alt="凛として咲く花の如く ～ひなビタ♪ edition～" loading="lazy"><span class="pb-fallback">撫子ロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="サイバーメタル(EX)
+断罪プラズマ
+弱(-0.545±0.5)"><img class="pb-img" data-src="popn/banners/1132a25443c7.png" alt="断罪プラズマ" loading="lazy"><span class="pb-fallback">サイバーメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="J-ロック(EX)
+Romance
+弱(-0.551±0.5)"><img class="pb-img" data-src="popn/banners/c6c0500dcbfc.png" alt="Romance" loading="lazy"><span class="pb-fallback">J-ロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ルーニックエア(EX)
+Princess Roki
+弱(-0.554±0.5)"><img class="pb-img" data-src="popn/banners/0d6ef8eec5b7.png" alt="Princess Roki" loading="lazy"><span class="pb-fallback">ルーニックエア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="エンシャントユーロ(EX)
+In The Ruins
+弱(-0.572±0.5)"><img class="pb-img" data-src="popn/banners/1e7cbf827e99.png" alt="In The Ruins" loading="lazy"><span class="pb-fallback">エンシャントユーロ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ラディアントフューチャー(EX)
+黎明スケッチブック
+弱(-0.585±0.5)"><img class="pb-img" data-src="popn/banners/f4823f4fc169.png" alt="黎明スケッチブック" loading="lazy"><span class="pb-fallback">ラディアントフューチャー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ガーリィポップ(EX)
+Jetcoaster Windy
+弱(-0.602±0.5)"><img class="pb-img" data-src="popn/banners/026fb46f450e.png" alt="Jetcoaster Windy" loading="lazy"><span class="pb-fallback">ガーリィポップ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="コアダストビート(EX)
+真超深TION
+弱(-0.607±0.6)"><img class="pb-img" data-src="popn/banners/f5736d8e9f6e.png" alt="真超深TION" loading="lazy"><span class="pb-fallback">コアダストビート(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="アスレチックブギー(EX)
+ATTRACTION!
+弱(-0.617±0.5)"><img class="pb-img" data-src="popn/banners/f723674776f6.png" alt="ATTRACTION!" loading="lazy"><span class="pb-fallback">アスレチックブギー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ブレイヴフュージョン(EX)
+世界の果てに約束の凱歌を-pop&#x27;n ver.-
+弱(-0.631±0.5)"><img class="pb-img" data-src="popn/banners/0ae0cefcd7ca.png" alt="世界の果てに約束の凱歌を-pop&#x27;n ver.-" loading="lazy"><span class="pb-fallback">ブレイヴフュージョン(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ジャングルパトロール(EX)
+けもののおうじゃ★めうめう
+弱(-0.634±0.5)"><img class="pb-img" data-src="popn/banners/955672e47cba.png" alt="けもののおうじゃ★めうめう" loading="lazy"><span class="pb-fallback">ジャングルパトロール(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="medal e"></span><div class="pb-cell" title="スイートゴシックメタル(EX)
+漆黒のスペシャルプリンセスサンデー
+弱(-0.647±0.5)"><img class="pb-img" data-src="popn/banners/3290e92ce001.png" alt="漆黒のスペシャルプリンセスサンデー" loading="lazy"><span class="pb-fallback">スイートゴシックメタル(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ドリームゲイザー(EX)
+Little prayer
+弱(-0.647±0.4)"><img class="pb-img" data-src="popn/banners/abb25e4af231.png" alt="Little prayer" loading="lazy"><span class="pb-fallback">ドリームゲイザー(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="神曲(EX)
+神曲
+弱(-0.673±0.5)"><img class="pb-img" data-src="popn/banners/7bb6720ffae0.png" alt="神曲" loading="lazy"><span class="pb-fallback">神曲(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="ハイパーJポップ3(EX)
+1/6 billionth
+弱(-0.675±0.5)"><img class="pb-img" data-src="popn/banners/4896cb50e49a.png" alt="1/6 billionth" loading="lazy"><span class="pb-fallback">ハイパーJポップ3(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="medal e"></span><div class="pb-cell" title="オートマタテクノ(EX)
+メンテナンス物語
+弱(-0.679±0.4)"><img class="pb-img" data-src="popn/banners/070feadcc81f.png" alt="メンテナンス物語" loading="lazy"><span class="pb-fallback">オートマタテクノ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="medal e"></span><div class="pb-cell" title="オキナワッショイ(EX)
+Peragro
+弱(-0.688±0.5)"><img class="pb-img" data-src="popn/banners/78dc87a49b80.png" alt="Peragro" loading="lazy"><span class="pb-fallback">オキナワッショイ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="エジプシャンテックレイヴ(EX)
+Ancient Heritage
+弱(-0.691±0.4)"><img class="pb-img" data-src="popn/banners/766168823ab2.png" alt="Ancient Heritage" loading="lazy"><span class="pb-fallback">エジプシャンテックレイヴ(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ビジュアル(EX)
+月光蝶
+弱(-0.694±0.5)"><img class="pb-img" data-src="popn/banners/709d70b37290.png" alt="月光蝶" loading="lazy"><span class="pb-fallback">ビジュアル(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">최하<span class="pb-count">7</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ワールドハウス BAND(EX)
+THE SAFARI - NEETs ver. -
+弱(-0.709±0.4)"><img class="pb-img" data-src="popn/banners/b3d25f4130ab.png" alt="THE SAFARI - NEETs ver. -" loading="lazy"><span class="pb-fallback">ワールドハウス BAND(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ヴァルキリーブレイクス(EX)
+Celsus
+弱(-0.712±0.5)"><img class="pb-img" data-src="popn/banners/17b4d14a596a.png" alt="Celsus" loading="lazy"><span class="pb-fallback">ヴァルキリーブレイクス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ゲルバウンス(EX)
+Slime Molds
+弱(-0.720±0.4)"><img class="pb-img" data-src="popn/banners/eafdeb1ff046.png" alt="Slime Molds" loading="lazy"><span class="pb-fallback">ゲルバウンス(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="medal g"></span><div class="pb-cell" title="文学少女ディストピア(EX)
+銃弾は解を撃ち抜いて
+弱(-0.776±0.5)"><img class="pb-img" data-src="popn/banners/222023733a28.png" alt="銃弾は解を撃ち抜いて" loading="lazy"><span class="pb-fallback">文学少女ディストピア(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ドーパミンハイテック(EX)
+Empty Backdoor
+弱(-0.800±0.4)"><img class="pb-img" data-src="popn/banners/3d65d059ca03.png" alt="Empty Backdoor" loading="lazy"><span class="pb-fallback">ドーパミンハイテック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="medal f"></span><div class="pb-cell" title="ゼツボウロック(EX)
+如雨露姫が世界征服
+弱(-0.813±0.4)"><img class="pb-img" data-src="popn/banners/230ad50e7f2f.png" alt="如雨露姫が世界征服" loading="lazy"><span class="pb-fallback">ゼツボウロック(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="ワイルドコンテンポラリー(EX)
+Danza Pantera
+弱(-0.963±0.3)"><img class="pb-img" data-src="popn/banners/f7a8fcaac04c.png" alt="Danza Pantera" loading="lazy"><span class="pb-fallback">ワイルドコンテンポラリー(EX)</span></div></div></div></section><section class="tier-block"><button type="button" class="tier-label" title="클릭하여 접기/펼치기" aria-expanded="true">미정<span class="pb-count">3</span></button><div class="pb-grid"><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="おまじニャい(EX)
+神よ、ニャンコを与えたまえ！
+난이도 없음"><img class="pb-img" data-src="popn/banners/3459db305fc7.png" alt="神よ、ニャンコを与えたまえ！" loading="lazy"><span class="pb-fallback">おまじニャい(EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="解明ヒロイン Ⓤ (EX)
+ハニートリック！！ Ⓤ
+난이도 없음"><img class="pb-img" data-src="popn/banners/8852cf269d5b.png" alt="ハニートリック！！ Ⓤ" loading="lazy"><span class="pb-fallback">解明ヒロイン Ⓤ (EX)</span></div></div><div class="pb-item"><span class="pb-slot"></span><div class="pb-cell" title="リムピッド Ⓤ (EX)
+Hibiki Ⓤ
+난이도 없음"><img class="pb-img" data-src="popn/banners/7ff686411980.png" alt="Hibiki Ⓤ" loading="lazy"><span class="pb-fallback">リムピッド Ⓤ (EX)</span></div></div></div></section><script>
+(function(){
+  var panel = document.currentScript.parentNode;
+  var root = /\/history\/[^\/]*$/.test(location.pathname) ? "../" : "";
+  panel.querySelectorAll("img.pb-img").forEach(function(img){
+    var cell = img.parentNode;
+    img.onerror = function(){ cell.classList.add("no-img"); img.remove(); };
+    img.src = root + img.getAttribute("data-src");
+  });
+  panel.querySelectorAll("img.pb-medal").forEach(function(img){
+    img.onerror = function(){ img.remove(); };
+    img.src = root + img.getAttribute("data-src");
+  });
+})();
+</script></div><div id="board-popn-stats" class="board-panel" role="tabpanel"><p class="sub board-stats">pop&#39;n music 클리어한 곡 / 전체 곡 · 메달별 곡 수</p><div class="ps-cards"><section class="chart-card"><h2 class="stats-level">Lv49 <span class="chart-sub">전체 101곡</span></h2><div class="ps-body"><svg class="ps-donut" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="클리어 23 / 101"><circle cx="100" cy="100" r="78" fill="none" stroke="#3a404c" stroke-width="30"/><circle cx="100" cy="100" r="78" fill="none" stroke="#e8776f" stroke-width="30" stroke-dasharray="111.60 490.09" transform="rotate(-90 100 100)"/><text x="100" y="97" class="ps-num">23 / 101</text><text x="100" y="121" class="ps-pct">22.8%</text></svg><ul class="ps-list"><li title="별 메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="별 메달"></span><b>0</b></li><li title="다이아 메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="다이아 메달"></span><b>5</b></li><li title="메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="메달"></span><b>18</b></li><li title="흑별 메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_h.png" alt="흑별 메달"></span><b>0</b></li><li title="흑다이아 메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_i.png" alt="흑다이아 메달"></span><b>2</b></li><li title="흑메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_j.png" alt="흑메달"></span><b>1</b></li><li><span>NO PLAY</span><b>75</b></li></ul></div></section><section class="chart-card"><h2 class="stats-level">Lv48 <span class="chart-sub">전체 185곡</span></h2><div class="ps-body"><svg class="ps-donut" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="클리어 78 / 185"><circle cx="100" cy="100" r="78" fill="none" stroke="#3a404c" stroke-width="30"/><circle cx="100" cy="100" r="78" fill="none" stroke="#e8776f" stroke-width="30" stroke-dasharray="206.63 490.09" transform="rotate(-90 100 100)"/><text x="100" y="97" class="ps-num">78 / 185</text><text x="100" y="121" class="ps-pct">42.2%</text></svg><ul class="ps-list"><li title="별 메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="별 메달"></span><b>1</b></li><li title="다이아 메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="다이아 메달"></span><b>14</b></li><li title="메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="메달"></span><b>63</b></li><li title="흑별 메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_h.png" alt="흑별 메달"></span><b>0</b></li><li title="흑다이아 메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_i.png" alt="흑다이아 메달"></span><b>1</b></li><li title="흑메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_j.png" alt="흑메달"></span><b>1</b></li><li><span>NO PLAY</span><b>105</b></li></ul></div></section><section class="chart-card"><h2 class="stats-level">Lv47 <span class="chart-sub">전체 246곡</span></h2><div class="ps-body"><svg class="ps-donut" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="클리어 130 / 246"><circle cx="100" cy="100" r="78" fill="none" stroke="#3a404c" stroke-width="30"/><circle cx="100" cy="100" r="78" fill="none" stroke="#e8776f" stroke-width="30" stroke-dasharray="258.99 490.09" transform="rotate(-90 100 100)"/><text x="100" y="97" class="ps-num">130 / 246</text><text x="100" y="121" class="ps-pct">52.8%</text></svg><ul class="ps-list"><li title="별 메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_e.png" alt="별 메달"></span><b>10</b></li><li title="다이아 메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_f.png" alt="다이아 메달"></span><b>56</b></li><li title="메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_g.png" alt="메달"></span><b>64</b></li><li title="흑별 메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_h.png" alt="흑별 메달"></span><b>0</b></li><li title="흑다이아 메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_i.png" alt="흑다이아 메달"></span><b>0</b></li><li title="흑메달"><span class="pb-slot"><img class="pb-medal" data-src="popn/medals/meda_j.png" alt="흑메달"></span><b>0</b></li><li><span>NO PLAY</span><b>116</b></li></ul></div></section></div><script>
+(function(){
+  var panel = document.currentScript.parentNode;
+  var root = /\/history\/[^\/]*$/.test(location.pathname) ? "../" : "";
+  panel.querySelectorAll("img.pb-img").forEach(function(img){
+    var cell = img.parentNode;
+    img.onerror = function(){ cell.classList.add("no-img"); img.remove(); };
+    img.src = root + img.getAttribute("data-src");
+  });
+  panel.querySelectorAll("img.pb-medal").forEach(function(img){
+    img.onerror = function(){ img.remove(); };
+    img.src = root + img.getAttribute("data-src");
+  });
 })();
 </script></div><div id="board-compare" class="board-panel" role="tabpanel"><p class="sub board-stats">곡별 변경 &mdash; A(이전) → B(이후) 사이에 클리어 램프나 스코어가 바뀐 곡</p><div class="cmp-pick"><label>A <select id="sc-a" class="snap-select" disabled><option>불러오는 중...</option></select></label><span class="cmp-arrow">→</span><label>B <select id="sc-b" class="snap-select" disabled><option>-</option></select></label><span class="sc-filter"><button type="button" class="tab active" data-f="all">전체</button><button type="button" class="tab" data-f="clear">클리어</button><button type="button" class="tab" data-f="score">스코어</button></span></div><p id="sc-sum" class="cmp-dan"></p><div id="sc-out" class="sc-out"></div><script>
 (function(){
