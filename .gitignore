@@ -10,3 +10,10 @@
 !/history/list.js
 !/history/songs/
 !/history/songs/*.js
+# pop'n tab images (tables and play data in popn/ stay local)
+!/popn/
+!/popn/banners/
+!/popn/banners/*.png
+!/popn/banners/*.jpg
+!/popn/medals/
+!/popn/medals/*.png
